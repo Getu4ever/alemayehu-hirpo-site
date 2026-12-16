@@ -79,29 +79,23 @@ export const releases: Release[] = [
     verified: true,
   },
   {
-    id: "tarik-tesera",
-    title: { en: "Tarik Tesera", am: "ታሪክ ተሠራ" },
+    id: "old-songs-collection",
+    title: { en: "Collections of Old Songs", am: "የቆዩ ዘፈኖች ስብስብ" },
     type: "album",
     year: null,
-    coverImage: "/images/placeholders/album-cover.svg",
+    coverImage: "/images/albums/alemayehu-hirpo-golden-old-songs.png",
     description: {
-      en: "Referenced on Ethio Zeima in connection with the song Temechesh Woy. Full tracklist, year, and official artwork require confirmation before treating this as a complete discography entry.",
-      am: "በኢትዮ ዜማ ላይ ከተመጨሽ ወይ ዘፈን ጋር ተጠቅሷል። ሙሉ የዘፈን ዝርዝር፣ ዓመትና ሽፋን ጥበብ ማረጋገጫ ይጠይቃል።",
+      en: "Explore a collection of Alemayehu Hirpo’s classic songs on SoundCloud.",
+      am: "የአለማየሁ ሂርጶን የቆዩ ዘፈኖች ስብስብ በSoundCloud ላይ ያዳምጡ።",
     },
-    tracks: [
-      {
-        number: 1,
-        title: { en: "Temechesh Woy", am: "ተመጨሽ ወይ" },
-      },
-    ],
     streaming: {
       appleMusic: null,
       spotify: null,
-      soundcloud: null,
+      soundcloud: "https://soundcloud.com/alemayehu_hirpo",
       youtube: null,
     },
     featured: false,
-    verified: false,
+    verified: true,
   },
 ];
 
