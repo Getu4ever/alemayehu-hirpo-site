@@ -21,6 +21,34 @@ export type NewsArticle = {
 /** Built-in seed posts (always available even before Blob posts exist). */
 export const seedNewsArticles: NewsArticle[] = [
   {
+    id: "weekly-club-shows-tour-preparation-2026",
+    slug: "alex-live-club-shows-new-album-london-canada-tour",
+    title: {
+      en: "Live Club Nights While Alex Prepares New Music and Tour Plans",
+      am: "አሌክስ አዲስ ሙዚቃና የጉብኝት ዝግጅት ላይ እያለ በክለቦች በቀጥታ ያቀርባል",
+    },
+    excerpt: {
+      en: "Catch Alex every Monday at Palmy Lounge Atlas and every Saturday at Passage Lounge as he works on his upcoming album and awaits his promoters’ preparations for tours in London and Canada.",
+      am: "አሌክስ በየሰኞው በፓልሚ ላውንጅ አትላስ እና በየቅዳሜው በፓሴጅ ላውንጅ በቀጥታ ያቀርባል። በመጪው አልበሙ ላይ እየሰራ ሲሆን አስተዋዋቂዎቹ ለለንደንና ለካናዳ ጉብኝቶች ዝግጅት እስኪያጠናቅቁ ይጠብቃል።",
+    },
+    body: {
+      en: `Alex is bringing live music to Addis Ababa every week. Join him every Monday at Palmy Lounge Atlas and every Saturday at Passage Lounge in Bole.
+
+Between these club performances, Alex is working on his upcoming album. He is also waiting for his promoters to complete preparations for the planned London and Canada tours. Tour dates and further details will be shared once preparations are finalized.
+
+Thank you for supporting Alex’s live shows and new music.`,
+      am: `አሌክስ በየሳምንቱ በአዲስ አበባ በቀጥታ ሙዚቃ ያቀርባል። በየሰኞው በፓልሚ ላውንጅ አትላስ፣ በየቅዳሜው ደግሞ በቦሌ በሚገኘው ፓሴጅ ላውንጅ ይቀላቀሉት።
+
+በእነዚህ የክለብ ትርኢቶች መካከል አሌክስ በመጪው አልበሙ ላይ እየሰራ ነው። አስተዋዋቂዎቹም ለታቀዱት የለንደንና የካናዳ ጉብኝቶች ዝግጅት እስኪያጠናቅቁ እየጠበቀ ነው። ዝግጅቱ ሲጠናቀቅ የጉብኝት ቀናትና ተጨማሪ ዝርዝሮች ይገለጻሉ።
+
+የአሌክስን የቀጥታ ትርኢቶችና አዲስ ሙዚቃ ስለምትደግፉ እናመሰግናለን።`,
+    },
+    coverImage: "/images/artist/alemayehu04.jpeg",
+    publishedAt: "2026-12-16",
+    category: "announcement",
+    verified: true,
+  },
+  {
     id: "new-album-2026",
     slug: "alemayehu-hirpo-working-on-new-album-2026",
     title: {

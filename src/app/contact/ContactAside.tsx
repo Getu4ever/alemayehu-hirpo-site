@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Mail, Phone } from "lucide-react";
 import { artist } from "@/data/artist";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
@@ -15,6 +15,22 @@ export function ContactAside() {
       <div>
         <h2 className="font-display text-2xl text-ivory mb-3">{t.bookingCta}</h2>
         <p className="text-muted leading-relaxed">{t.bookingSubtitle}</p>
+      </div>
+
+      <div className="relative overflow-hidden border border-brass/35 bg-gradient-to-br from-brass/15 via-surface to-charcoal p-6 sm:p-7">
+        <div aria-hidden className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-gold/15" />
+        <p className="relative text-xs uppercase tracking-[0.22em] text-gold">{t.connectEyebrow}</p>
+        <h3 className="relative mt-2 font-display text-2xl text-ivory">{t.managementTitle}</h3>
+        <div className="relative mt-6 space-y-3">
+          <a href="tel:0952023645" className="group flex min-h-14 items-center gap-4 border border-border/70 bg-charcoal/60 px-4 transition-colors hover:border-gold/60">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gold/10 text-gold"><Phone size={17} /></span>
+            <span className="min-w-0"><span className="block text-[10px] uppercase tracking-[0.18em] text-muted">{t.callBookings}</span><span className="mt-0.5 block text-lg font-medium text-ivory group-hover:text-gold">0952023645</span></span>
+          </a>
+          <a href="mailto:info@alemayehuhirpo.com" className="group flex min-h-14 items-center gap-4 border border-border/70 bg-charcoal/60 px-4 transition-colors hover:border-gold/60">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gold/10 text-gold"><Mail size={17} /></span>
+            <span className="min-w-0"><span className="block text-[10px] uppercase tracking-[0.18em] text-muted">{t.emailTeam}</span><span className="mt-0.5 block break-all text-sm font-medium text-ivory group-hover:text-gold">info@alemayehuhirpo.com</span></span>
+          </a>
+        </div>
       </div>
 
       <div className="border border-brass/25 bg-brass/5 p-5">

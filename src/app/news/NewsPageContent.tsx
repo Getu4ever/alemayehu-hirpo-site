@@ -15,19 +15,10 @@ export function NewsPageContent({ articles }: { articles: NewsArticle[] }) {
   const [featured, ...rest] = articles;
 
   return (
-    <div className="space-y-12">
-      {featured ? (
-        <div className="max-w-3xl">
-          <ArticleCard article={featured} />
-        </div>
-      ) : null}
-      {rest.length ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rest.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
-      ) : null}
+    <div className="grid gap-6 md:grid-cols-2">
+      {[featured, ...rest].filter((article): article is NewsArticle => Boolean(article)).map((article) => (
+        <ArticleCard key={article.id} article={article} />
+      ))}
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -23,14 +22,6 @@ const initial: FormState = {
 const inputClass =
   "w-full min-h-11 px-4 py-3 bg-surface border border-border text-ivory placeholder:text-muted focus:outline-none focus:border-gold transition-colors";
 
-/** Prefer env; falls back so the form still opens a real compose window. */
-function contactInbox() {
-  return (
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-    "bookings@alemayehuhirpo.com"
-  );
-}
-
 export function ContactForm() {
   const { t } = useLanguage();
   const [form, setForm] = useState<FormState>(initial);
@@ -43,24 +34,23 @@ export function ContactForm() {
     setSuccess(false);
   }
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setError(t.formError);
       return;
     }
 
-    const typeLabel =
-      t.inquiryTypes[form.inquiryType as keyof typeof t.inquiryTypes] ||
-      form.inquiryType;
-    const subject = encodeURIComponent(
-      `[Alemayehu Hirpo] ${typeLabel} — ${form.name.trim()}`,
-    );
-    const body = encodeURIComponent(
-      `${form.message.trim()}\n\n—\n${form.name.trim()}\n${form.email.trim()}\n${typeLabel}`,
-    );
-    const href = `mailto:${contactInbox()}?subject=${subject}&body=${body}`;
-    window.location.href = href;
+    setError(null);
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    }).catch(() => null);
+    if (!response?.ok) {
+      setError(t.contactSubmitError);
+      return;
+    }
     setSuccess(true);
     setForm(initial);
   }
@@ -132,15 +122,10 @@ export function ContactForm() {
       ) : null}
       {success ? (
         <p className="text-sm text-gold" role="status">
-          {t.formSuccess}
+          {t.contactSubmitted}
         </p>
       ) : (
-        <p className="text-xs text-muted leading-relaxed">
-          {t.formMailtoHint}{" "}
-          <Link href="/privacy" className="text-brass hover:text-gold">
-            {t.privacyNav}
-          </Link>
-        </p>
+        <p className="text-xs text-muted leading-relaxed">{t.contactDeliveryNote}</p>
       )}
 
       <Button type="submit">{t.sendMessage}</Button>
