@@ -71,6 +71,8 @@ declare global {
         },
       ) => YTPlayer;
       PlayerState: {
+        UNSTARTED: number;
+        BUFFERING: number;
         ENDED: number;
         PLAYING: number;
         PAUSED: number;
