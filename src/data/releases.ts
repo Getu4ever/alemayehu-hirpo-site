@@ -51,22 +51,22 @@ export const releases: Release[] = [
       },
       {
         number: 2,
+        title: { en: "Dezdemona", am: "ዴዝዴሞና" },
+        duration: "5:14",
+        youtubeId: "w2G9zBhBX-k",
+      },
+      {
+        number: 3,
         title: { en: "Yasebshale", am: "ያስብሻል" },
         duration: "6:44",
         soundcloudUrl: "https://soundcloud.com/alemayehu_hirpo/yasbeshal",
         youtubeId: "J4C3v79dwiQ",
       },
       {
-        number: 3,
-        title: { en: "Ataker Keri", am: "አታቀርቅሪ" },
-        duration: "5:16",
-        youtubeId: "g86Lg26G5E0",
-      },
-      {
         number: 4,
-        title: { en: "Gena Ahune", am: "ገና አሁን" },
-        duration: "5:13",
-        youtubeId: "_2w7D5FtJhs",
+        title: { en: "Lebego New", am: "ለበጎ ነው" },
+        duration: "7:56",
+        youtubeId: "qzB2LkDvaRE",
       },
     ],
     streaming: {
