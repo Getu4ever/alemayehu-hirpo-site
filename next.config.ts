@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    localPatterns: [
+      { pathname: "/images/**", search: "" },
+      {
+        pathname: "/images/password_lounge02.jpg",
+        search: "?v=20261216-thursday",
+      },
+    ],
     remotePatterns: [
       {
         protocol: "https",

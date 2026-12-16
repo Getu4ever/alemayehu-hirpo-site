@@ -43,7 +43,7 @@ export const events: EventItem[] = [
       am: "ላይቭ ባንድ ምሽት — አለማየሁ ሂርጶ ከድበኩሉ፣ አኪላ፣ ፍቅር እና ሚልኪሳ ጋር። ቦሌ አትላስ ቼችኒያ መንገድ (ከኤንቢ ቢዝነስ ሴንተር ፊት ለፊት)። በር ይከፈታል ምሽት 2 ሰዓት።",
     },
     status: "past",
-    image: "/images/events/palmy-2026-10-26.jpg",
+    image: "/images/palmy_lounge.jpg",
     verified: true,
   },
   {
@@ -69,7 +69,7 @@ export const events: EventItem[] = [
       am: "ሐሙስ ላይቭ — አለማየሁ ሂርጶ ከፊፊ ካሱን፣ ማሉዳ፣ ታሪኩ እና መኪና መሪ ጋር። ቦሌ አትላስ ቼችኒያ መንገድ (ከኤንቢ ቢዝነስ ሴንተር ፊት ለፊት)። በር ይከፈታል ምሽት 2 ሰዓት።",
     },
     status: "past",
-    image: "/images/events/palmy-2026-10-22.jpg",
+    image: "/images/password_lounge02.jpg?v=20261216-thursday",
     verified: true,
   },
   {
@@ -95,7 +95,7 @@ export const events: EventItem[] = [
       am: "ሐሙስ ላይቭ — አለማየሁ ሂርጶ ከፍቅርአዲስ፣ ማሉዳ፣ ታርቄ ግኘ እና ሚልኪያስ መሪ ጋር። ቦሌ አትላስ ቼችኒያ መንገድ (ከኤንቢ ቢዝነስ ሴንተር ፊት ለፊት)። በር ይከፈታል ምሽት 2 ሰዓት።",
     },
     status: "past",
-    image: "/images/events/palmy-2026-10-15.jpg",
+    image: "/images/password_lounge02.jpg?v=20261216-thursday",
     verified: true,
   },
   {
