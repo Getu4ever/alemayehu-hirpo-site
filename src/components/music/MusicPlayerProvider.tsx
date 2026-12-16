@@ -43,8 +43,10 @@ export function trackKey(track: PlayableTrack) {
 }
 
 function sourceFor(track: PlayableTrack): PlayerSource | null {
-  if (track.soundcloudUrl) return "soundcloud";
+  // YouTube's iframe player is more reliable than SoundCloud's widget on
+  // iOS Safari, especially when playback starts from a custom control.
   if (track.youtubeId) return "youtube";
+  if (track.soundcloudUrl) return "soundcloud";
   return null;
 }
 
@@ -79,6 +81,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(0);
   const [durationMs, setDurationMs] = useState(0);
   const [volume, setVolumeState] = useState(0.85);
+  const [showNativeFallback, setShowNativeFallback] = useState(false);
 
   const scIframeRef = useRef<HTMLIFrameElement>(null);
   const scWidgetRef = useRef<SoundCloudWidget | null>(null);
@@ -89,7 +92,6 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const currentRef = useRef<PlayableTrack | null>(null);
   const queueRef = useRef<PlayableTrack[]>([]);
   const sourceRef = useRef<PlayerSource | null>(null);
-  const pendingPlayRef = useRef<PlayableTrack | null>(null);
   const volumeRef = useRef(0.85);
 
   useEffect(() => {
@@ -128,7 +130,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     (track: PlayableTrack) => {
       const widget = scWidgetRef.current;
       if (!widget || !track.soundcloudUrl || !scReadyRef.current) {
-        pendingPlayRef.current = track;
+        setIsPlaying(false);
         return;
       }
       sourceRef.current = "soundcloud";
@@ -142,17 +144,17 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   const playYouTube = useCallback((track: PlayableTrack) => {
     const player = ytPlayerRef.current;
     if (!player || !track.youtubeId || !ytReadyRef.current) {
-      pendingPlayRef.current = track;
+      setIsPlaying(false);
       return;
     }
     sourceRef.current = "youtube";
+    setShowNativeFallback(false);
     scWidgetRef.current?.pause();
     player.loadVideoById(track.youtubeId);
     player.setVolume(Math.round(volumeRef.current * 100));
     if (volumeRef.current <= 0.001) player.mute();
     else player.unMute();
     player.playVideo();
-    setIsPlaying(true);
   }, []);
 
   const startTrack = useCallback(
@@ -183,6 +185,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
         if (sourceRef.current === "soundcloud") {
           scWidgetRef.current?.toggle();
         } else {
+          setShowNativeFallback(false);
           const state = ytPlayerRef.current?.getPlayerState();
           if (state === window.YT?.PlayerState.PLAYING) {
             ytPlayerRef.current?.pauseVideo();
@@ -236,6 +239,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
     if (sourceRef.current === "soundcloud") {
       scWidgetRef.current?.toggle();
     } else if (sourceRef.current === "youtube") {
+      setShowNativeFallback(false);
       const state = ytPlayerRef.current?.getPlayerState();
       if (state === window.YT?.PlayerState.PLAYING) {
         ytPlayerRef.current?.pauseVideo();
@@ -271,11 +275,6 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
         widget.bind(window.SC.Widget.Events.READY, () => {
           scReadyRef.current = true;
           widget.setVolume(Math.round(volumeRef.current * 100));
-          const pending = pendingPlayRef.current;
-          if (pending && sourceFor(pending) === "soundcloud") {
-            pendingPlayRef.current = null;
-            playSoundCloud(pending);
-          }
         });
         widget.bind(window.SC.Widget.Events.PLAY, () => {
           setIsPlaying(true);
@@ -340,13 +339,14 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
         if (cancelled || !ytHostRef.current || !window.YT) return;
 
         ytPlayerRef.current = new window.YT.Player(ytHostRef.current, {
-          height: "0",
-          width: "0",
+          height: "200",
+          width: "320",
           playerVars: {
             autoplay: 0,
             controls: 0,
             rel: 0,
             playsinline: 1,
+            origin: window.location.origin,
           },
           events: {
             onReady: () => {
@@ -354,11 +354,6 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
               ytPlayerRef.current?.setVolume(
                 Math.round(volumeRef.current * 100),
               );
-              const pending = pendingPlayRef.current;
-              if (pending && sourceFor(pending) === "youtube") {
-                pendingPlayRef.current = null;
-                playYouTube(pending);
-              }
             },
             onStateChange: (e) => {
               if (sourceRef.current !== "youtube" || !window.YT) return;
@@ -367,6 +362,18 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
                 setDurationMs((e.target.getDuration() || 0) * 1000);
               } else if (e.data === window.YT.PlayerState.PAUSED) {
                 setIsPlaying(false);
+              } else if (e.data === window.YT.PlayerState.BUFFERING) {
+                window.setTimeout(() => {
+                  if (ytPlayerRef.current?.getPlayerState() !== window.YT?.PlayerState.PLAYING) {
+                    setShowNativeFallback(true);
+                  }
+                }, 1800);
+              } else if (e.data === window.YT.PlayerState.UNSTARTED) {
+                window.setTimeout(() => {
+                  if (ytPlayerRef.current?.getPlayerState() === window.YT?.PlayerState.UNSTARTED) {
+                    setShowNativeFallback(true);
+                  }
+                }, 1800);
               } else if (e.data === window.YT.PlayerState.ENDED) {
                 setProgress(1);
                 const list = queueRef.current;
@@ -450,15 +457,20 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   return (
     <MusicPlayerContext.Provider value={value}>
       {children}
-      <iframe
-        ref={scIframeRef}
-        title="SoundCloud player"
-        allow="autoplay"
-        className="pointer-events-none fixed left-0 top-0 h-px w-px opacity-0"
-        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falemayehu_hirpo%2Fbaytewar&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false"
-      />
-      <div className="pointer-events-none fixed left-0 top-0 h-px w-px overflow-hidden opacity-0">
-        <div ref={ytHostRef} id="yt-music-host" />
+      <div className={showNativeFallback ? "fixed inset-x-4 bottom-24 z-[70] rounded-xl bg-black p-2 shadow-xl" : "fixed left-0 top-0 -z-10 h-[200px] w-[320px] overflow-hidden opacity-0 pointer-events-none"}>
+        {showNativeFallback ? (
+          <p className="mb-2 px-2 text-sm text-white">Tap the video player to start audio.</p>
+        ) : null}
+        <div className="h-[200px] w-[320px]">
+          <iframe
+            ref={scIframeRef}
+            title="SoundCloud player"
+            allow="autoplay; encrypted-media"
+            className="h-[200px] w-[320px]"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falemayehu_hirpo%2Fbaytewar&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false"
+          />
+          <div ref={ytHostRef} id="yt-music-host" className="h-[200px] w-[320px]" />
+        </div>
       </div>
     </MusicPlayerContext.Provider>
   );
