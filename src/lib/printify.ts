@@ -195,7 +195,8 @@ export async function fetchPrintifyProducts(): Promise<ShopProduct[]> {
 }
 
 /**
- * Shop catalogue: original static merch first, Printify products below.
+ * Static merch plus live Printify products. Shop surfaces display only the
+ * live catalogue (`source === "printify"`).
  */
 export async function getShopProducts(): Promise<ShopProduct[]> {
   const staticProducts = merchItems.map(staticAsShopProduct);

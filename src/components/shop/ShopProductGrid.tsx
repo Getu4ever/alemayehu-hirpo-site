@@ -21,47 +21,35 @@ function ShopGridSkeleton() {
 
 async function ShopProducts() {
   const products = await getShopProducts();
-  const staticProducts = products.filter((p) => p.source === "static");
   const printifyProducts = products.filter((p) => p.source === "printify");
 
-  if (!products.length) {
+  if (!printifyProducts.length) {
     return (
-      <EmptyState message="No products are available yet. Check back soon." />
+      <EmptyState message="The live catalogue is not available yet. Check back soon." />
     );
   }
 
   return (
     <div className="space-y-16">
-      {staticProducts.length > 0 ? (
-        <div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {staticProducts.map((product) => (
-              <MerchCard key={product.id} product={product} />
-            ))}
-          </div>
+      <div>
+        <SectionHeading
+          eyebrow="Printify"
+          title="Live Catalogue"
+          titleAm="ቀጥታ ካታሎግ"
+        />
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {printifyProducts.map((product) => (
+            <MerchCard key={product.id} product={product} />
+          ))}
         </div>
-      ) : null}
+      </div>
 
-      {printifyProducts.length > 0 ? (
-        <div>
-          <SectionHeading
-            eyebrow="Printify"
-            title="Live Catalogue"
-            titleAm="ቀጥታ ካታሎግ"
-          />
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {printifyProducts.map((product) => (
-              <MerchCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
+      {isPrintifyConfigured() ? (
+        <p className="text-center text-sm text-muted max-w-lg mx-auto">
+          Checkout integration is next — for bulk or press inquiries, use the
+          contact page.
+        </p>
       ) : null}
-
-      <p className="text-center text-sm text-muted max-w-lg mx-auto">
-        {isPrintifyConfigured()
-          ? "Checkout integration is next — for bulk or press inquiries, use the contact page."
-          : "Add PRINTIFY_API_TOKEN and PRINTIFY_STORE_ID to load live Printify products below the catalogue."}
-      </p>
     </div>
   );
 }
