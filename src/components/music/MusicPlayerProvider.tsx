@@ -457,20 +457,20 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   return (
     <MusicPlayerContext.Provider value={value}>
       {children}
-      <div className={showNativeFallback ? "fixed inset-x-4 bottom-24 z-[70] rounded-xl bg-black p-2 shadow-xl" : "fixed left-0 top-0 -z-10 h-[200px] w-[320px] overflow-hidden opacity-0 pointer-events-none"}>
+      <iframe
+        ref={scIframeRef}
+        title="SoundCloud player"
+        allow="autoplay; encrypted-media"
+        aria-hidden="true"
+        tabIndex={-1}
+        className="pointer-events-none fixed left-0 top-0 -z-10 h-[200px] w-[320px] opacity-0"
+        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falemayehu_hirpo%2Fbaytewar&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false"
+      />
+      <div className={showNativeFallback ? "fixed inset-x-4 bottom-24 z-[70] overflow-hidden rounded-xl bg-black p-2 shadow-xl" : "pointer-events-none fixed left-0 top-0 -z-10 h-[200px] w-[320px] overflow-hidden opacity-0"}>
         {showNativeFallback ? (
           <p className="mb-2 px-2 text-sm text-white">Tap the video player to start audio.</p>
         ) : null}
-        <div className="h-[200px] w-[320px]">
-          <iframe
-            ref={scIframeRef}
-            title="SoundCloud player"
-            allow="autoplay; encrypted-media"
-            className="h-[200px] w-[320px]"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falemayehu_hirpo%2Fbaytewar&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false"
-          />
-          <div ref={ytHostRef} id="yt-music-host" className="h-[200px] w-[320px]" />
-        </div>
+        <div ref={ytHostRef} id="yt-music-host" className="h-[200px] w-[320px]" />
       </div>
     </MusicPlayerContext.Provider>
   );
