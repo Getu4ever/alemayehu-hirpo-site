@@ -8,12 +8,23 @@ import { Button } from "@/components/ui/Button";
 export function NewsletterSection() {
   const { t } = useLanguage();
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "ready">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!email.trim()) return;
-    setStatus("ready");
+    if (!email.trim() || status === "sending") return;
+    setStatus("sending");
+    const response = await fetch("/api/newsletter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    }).catch(() => null);
+    if (!response?.ok) {
+      setStatus("error");
+      return;
+    }
+    setEmail("");
+    setStatus("success");
   }
 
   return (
@@ -79,13 +90,13 @@ export function NewsletterSection() {
             placeholder={t.newsletterPlaceholder}
             className="flex-1 min-h-11 px-4 bg-ivory/5 border border-ivory/15 text-ivory placeholder:text-ivory/35 focus:outline-none focus:border-brass/60 backdrop-blur-sm"
           />
-          <Button type="submit" className="sm:w-auto">
-            {t.newsletterCta}
+          <Button type="submit" className="sm:w-auto" disabled={status === "sending"}>
+            {status === "sending" ? t.newsletterSending : t.newsletterCta}
           </Button>
         </form>
 
         <p className="mt-4 text-xs text-ivory/40">
-          {status === "ready" ? t.formSuccess : t.newsletterNote}
+          {status === "success" ? t.newsletterSuccess : status === "error" ? t.newsletterError : t.newsletterNote}
         </p>
       </Container>
     </section>
