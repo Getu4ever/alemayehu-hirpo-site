@@ -64,7 +64,7 @@ export const releases: Release[] = [
       },
       {
         number: 4,
-        title: { en: "Lebego New", am: "ለበጎ ነው" },
+        title: { en: "Lebego New (Atakerkri)", am: "ለበጎ ነው" },
         duration: "7:56",
         youtubeId: "qzB2LkDvaRE",
       },
