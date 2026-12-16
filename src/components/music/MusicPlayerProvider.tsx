@@ -348,6 +348,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
             playsinline: 1,
             origin: window.location.origin,
           },
+          host: "https://www.youtube-nocookie.com",
           events: {
             onReady: () => {
               ytReadyRef.current = true;
@@ -392,6 +393,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
                 }
               }
             },
+            onError: () => setShowNativeFallback(true),
           },
         });
       } catch {
@@ -466,11 +468,24 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed left-0 top-0 -z-10 h-[200px] w-[320px] opacity-0"
         src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falemayehu_hirpo%2Fbaytewar&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false"
       />
-      <div className={showNativeFallback ? "fixed inset-x-4 bottom-24 z-[70] overflow-hidden rounded-xl bg-black p-2 shadow-xl" : "pointer-events-none fixed left-0 top-0 -z-10 h-[200px] w-[320px] overflow-hidden opacity-0"}>
-        {showNativeFallback ? (
-          <p className="mb-2 px-2 text-sm text-white">Tap the video player to start audio.</p>
+      <div
+        className={showNativeFallback
+          ? "fixed inset-x-4 bottom-24 z-[70] rounded-xl border border-white/15 bg-black p-4 shadow-xl sm:left-auto sm:right-6 sm:w-[360px]"
+          : "pointer-events-none fixed left-0 top-0 -z-10 h-[200px] w-[320px] overflow-hidden opacity-0"}
+      >
+        {showNativeFallback && current?.youtubeId ? (
+          <a
+            href={`https://www.youtube.com/watch?v=${current.youtubeId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center rounded-lg bg-white px-4 font-medium text-black"
+          >
+            Open this song on YouTube
+          </a>
         ) : null}
-        <div ref={ytHostRef} id="yt-music-host" className="h-[200px] w-[320px]" />
+        <div className={showNativeFallback ? "hidden" : "h-[200px] w-[320px]"}>
+          <div ref={ytHostRef} id="yt-music-host" />
+        </div>
       </div>
     </MusicPlayerContext.Provider>
   );

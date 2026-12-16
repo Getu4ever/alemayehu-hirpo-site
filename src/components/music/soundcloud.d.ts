@@ -60,6 +60,7 @@ declare global {
           height?: string | number;
           width?: string | number;
           videoId?: string;
+          host?: string;
           playerVars?: Record<string, number | string>;
           events?: {
             onReady?: (e: { target: YTPlayer }) => void;
@@ -67,6 +68,7 @@ declare global {
               data: number;
               target: YTPlayer;
             }) => void;
+            onError?: (e: { data: number }) => void;
           };
         },
       ) => YTPlayer;
