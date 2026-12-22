@@ -51,6 +51,7 @@ export const translations = {
     upcomingEvents: "Upcoming Events",
     recentEvents: "Recent Events",
     pastPerformances: "Past Performances",
+    livePerformanceVideos: "Live Performance Videos",
     noEvents:
       "New performances will be announced here. Check back soon.",
     noNews:
@@ -180,6 +181,7 @@ export const translations = {
     upcomingEvents: "መጪ ዝግጅቶች",
     recentEvents: "የቅርብ ጊዜ ዝግጅቶች",
     pastPerformances: "ያለፉ ትርኢቶች",
+    livePerformanceVideos: "የቀጥታ ትርኢት ቪዲዮዎች",
     noEvents: "አዲስ ትርኢቶች እዚህ ይታወቃሉ። በቅርቡ ይመልከቱ።",
     noNews: "ይፋዊ ማስታወቂያዎች እዚህ ይታያሉ። ለማሻሻያ ከታች ያሉትን ቻናሎች ይከተሉ።",
     noVideos: "ይፋዊ ቪዲዮዎች ሲረጋገጡ እዚህ ይቀርባሉ።",

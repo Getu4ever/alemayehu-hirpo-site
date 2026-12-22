@@ -12,8 +12,6 @@ export function EventsPageContent() {
   const { t } = useLanguage();
   const upcoming = getUpcomingEvents();
   const past = getPastEvents();
-  const hasPastPerformances =
-    past.length > 0 || pastPerformanceVideos.length > 0;
 
   return (
     <div className="space-y-16">
@@ -33,26 +31,30 @@ export function EventsPageContent() {
         )}
       </div>
 
-      {hasPastPerformances ? (
+      {past.length > 0 ? (
         <div className="space-y-10">
           <SectionHeading
             title={t.pastPerformances}
             titleAm="ያለፉ ትርኢቶች"
           />
-          {past.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {past.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          ) : null}
-          {pastPerformanceVideos.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {pastPerformanceVideos.map((video) => (
-                <VideoCard key={video.id} video={video} />
-              ))}
-            </div>
-          ) : null}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {past.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
+        </div>
+      ) : null}
+      {pastPerformanceVideos.length > 0 ? (
+        <div>
+          <SectionHeading
+            title={t.livePerformanceVideos}
+            titleAm="የቀጥታ ትርኢት ቪዲዮዎች"
+          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pastPerformanceVideos.map((video) => (
+              <VideoCard key={video.id} video={video} />
+            ))}
+          </div>
         </div>
       ) : null}
     </div>
