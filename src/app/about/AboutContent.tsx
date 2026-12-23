@@ -80,6 +80,26 @@ export function AboutContent() {
                 {bilingual(artist.biography.connection)}
               </p>
             </div>
+            <div>
+              <SectionHeading
+                title="Catalogue Notes"
+                titleAm="የካታሎግ ማስታወሻዎች"
+                className="mb-6"
+              />
+              <p className={cn("text-muted leading-relaxed", script)}>
+                {bilingual(artist.biography.catalogueNotes)}
+              </p>
+            </div>
+            <div>
+              <SectionHeading
+                title="Listening Today"
+                titleAm="ዛሬ ሙዚቃውን ማግኘት"
+                className="mb-6"
+              />
+              <p className={cn("text-muted leading-relaxed", script)}>
+                {bilingual(artist.biography.digitalPresence)}
+              </p>
+            </div>
           </div>
         </Container>
       </section>

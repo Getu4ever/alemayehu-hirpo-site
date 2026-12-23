@@ -14,7 +14,7 @@ export function ArtistIntroduction() {
     <section className="section-pad light-section">
       <Container>
         <div className="grid gap-12 lg:grid-cols-2 items-center">
-          <div className="relative aspect-[4/5] overflow-hidden">
+          <div className="relative aspect-[4/5] overflow-hidden lg:aspect-square">
             <Image
               src={artist.images.about}
               alt={`${artist.name.en} portrait`}
@@ -36,11 +36,11 @@ export function ArtistIntroduction() {
             >
               {bilingual(artist.biography.introduction)}
             </p>
-            <p
-              className={`leading-relaxed text-charcoal/70 mb-8 ${locale === "am" ? "amharic" : ""}`}
-            >
-              {bilingual(artist.homepageGuide)}
-            </p>
+            <div className={`space-y-4 leading-relaxed text-charcoal/70 mb-8 ${locale === "am" ? "amharic" : ""}`}>
+              {artist.homepageGuide.map((paragraph) => (
+                <p key={paragraph.en}>{bilingual(paragraph)}</p>
+              ))}
+            </div>
             <Button href="/about" variant="light">
               {t.readFullBio}
             </Button>

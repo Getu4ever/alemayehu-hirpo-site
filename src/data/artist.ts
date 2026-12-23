@@ -39,10 +39,16 @@ export const artist = {
     en: "Ethiopian singer and songwriter whose distinctive Amharic voice has moved audiences in Ethiopia and across the diaspora.",
     am: "በኢትዮጵያ እና በስደተኛ ማህበረሰብ ዘንድ በሚያንቀሳቅስ አማርኛ ድምጹ የታወቀ ዘፋኝና የዘፈን ጸሐፊ።",
   },
-  homepageGuide: {
-    en: "Explore Alemayehu Hirpo’s songs, performances, and stories throughout this site. The Music page brings together songs from Evangadi, the collaborative album with Gossaye Tesfaye, including Bayetware, Dezdemona, Yasebshale, and Lebego New. The Videos page features selected performances, while the Live page brings club nights and past appearances together. News shares updates as new music and future dates are confirmed, helping listeners find a direct route to listen, watch, and follow Alemayehu Hirpo’s work.",
-    am: "በዚህ ድረ-ገጽ የአለማየሁ ሂርጶን ዘፈኖች፣ ትርኢቶችና ታሪኮች ያስሱ። የሙዚቃ ገጹ ከጎሳዬ ተስፋዬ ጋር በተሰራው ኤቫንጋዲ አልበም ውስጥ ያሉ ባይተዋር፣ ዴዝዴሞና፣ ያስብሻል እና ለበጎ ነው የተባሉ ዘፈኖችን ያካትታል። የቪዲዮ ገጹ የተመረጡ ትርኢቶችን ያቀርባል፤ የቀጥታ ገጹ ደግሞ የክለብ ምሽቶችንና ያለፉ ትርኢቶችን ያሳያል። አዲስ ሙዚቃና የወደፊት የትርኢት ቀናት ሲረጋገጡ ዜናዎች ያሳውቃሉ፣ አድማጮችም ሙዚቃውን ለማዳመጥ፣ ቪዲዮዎችን ለማየትና ሥራዎቹን ለመከታተል ያግዛሉ።",
-  },
+  homepageGuide: [
+    {
+      en: "Alemayehu Hirpo, also known as Alex Hirpo, is an Ethiopian singer and songwriter whose work is rooted in Amharic music. His recordings and live performances connect listeners in Ethiopia and across the diaspora through melody, language, and cultural memory.",
+      am: "አለማየሁ ሂርጶ፣ አሌክስ ሂርጶ በሚል ስምም የሚታወቀው፣ ሥራው በአማርኛ ሙዚቃ ላይ የተመሠረተ ኢትዮጵያዊ ዘፋኝና የዘፈን ጸሐፊ ነው። ቀረጻዎቹና በቀጥታ የሚያቀርባቸው ትርኢቶች በዜማ፣ በቋንቋና በባህላዊ ትውስታ በኢትዮጵያና በዲያስፖራ ያሉ አድማጮችን ያገናኛሉ።",
+    },
+    {
+      en: "Explore selected releases in Music, watch performances in Videos, and visit Live for club nights and past appearances. This official site brings together Alemayehu Hirpo’s story, music, and updates in English and Amharic.",
+      am: "በሙዚቃ ገጽ የተመረጡ ሥራዎችን ያስሱ፣ በቪዲዮዎች ውስጥ ትርኢቶችን ይመልከቱ፣ በቀጥታ ገጽም የክለብ ምሽቶችንና ያለፉ ትርኢቶችን ያግኙ። ይህ ይፋዊ ድረ-ገጽ የአለማየሁ ሂርጶን ታሪክ፣ ሙዚቃና ዜናዎች በእንግሊዝኛና በአማርኛ ያቀርባል።",
+    },
+  ],
   manifesto: {
     en: "Ethiopian soul is not a style we borrow — it is the language we sing in. From Addis stages to diaspora living rooms, Alemayehu Hirpo carries Amharic melody as memory, celebration, and belonging. This site is the official home for that sound: the records, the nights, the stories still being written.",
     am: "የኢትዮጵያ ነፍስ የምንበደረው ዘይቤ አይደለም — የምንዘፍንበት ቋንቋ ነው። ከአዲስ አበባ መድረኮች እስከ ስደተኛ መኖሪያ ቤቶች፣ አለማየሁ ሂርጶ አማርኛ ዜማን እንደ ማስታወሻ፣ እንደ በዓል እና እንደ ትስስር ይዞ ይመጣል። ይህ ድረ-ገጽ የዚያ ድምጽ ይፋዊ መኖሪያ ነው፡ ቀረጻዎቹ፣ ምሽቶቹ፣ ገና እየተጻፉ ያሉ ታሪኮቹ።",
@@ -61,12 +67,20 @@ export const artist = {
       am: "ሥራዎቹ በኢትዮጵያ ዘመናዊ የዘፈን ባህል ላይ የተመሠረቱ ሲሆኑ በዋናነት በአማርኛ ይቀርባሉ። አድማጮች ብዙ ጊዜ ከስሜታዊ ድምጽና ከፍቅር፣ ከናፍቆትና ከዕለት ተዕለት ሕይወት ጋር ከሚገናኙ ዜማዎች ጋር ያገናኙታል።",
     },
     notableWorks: {
-      en: "His best-known release in major digital catalogues is the collaborative album Evangadi with Gossaye Tesfaye (originally dated 2004 on Apple Music). Songs associated with that era and catalogue include Bayetware, Yasebshale, Gena Ahune, and others. Additional titles appear across lyric sites and streaming platforms; full discography verification is ongoing.",
-      am: "በዋና ዲጂታል ካታሎጎች ውስጥ በብዛት የሚታወቀው ሥራ ከጎሳዬ ተስፋዬ ጋር የተሰራው ኤቫንጋዲ አልበም ነው (በአፕል ሙዚክ 2004 ተብሎ የተመዘገበ)። ከዚያ ዘመን ጋር የሚያያዙ ዘፈኖች ባይተዋር፣ ያስብሻል፣ ገና አሁን እና ሌሎችን ያካትታሉ።",
+      en: "A well-documented anchor in Alemayehu Hirpo’s catalogue is Evangadi, the collaborative album credited to Gossaye Tesfaye and Alemayehu Hirpo. Apple Music lists 13 tracks and gives the album a May 1, 2004 date. Track listings connect Alemayehu Hirpo with songs including Bayetware, Yasebshale, Gena Ahune, and Ataker Keri. These credits offer a useful starting point for listeners exploring his recorded work. The selection available on this site includes individual track links alongside album information, so visitors can move from a title or credit to a recording. The catalogue is still being documented, and this biography distinguishes confirmed listings from details that need further verification rather than claiming a complete discography.",
+      am: "በአለማየሁ ሂርጶ የሙዚቃ ዝርዝር ውስጥ በሰነድ የተደገፈ ዋና ምሳሌ ኤቫንጋዲ ነው፤ አልበሙ ለጎሳዬ ተስፋዬና ለአለማየሁ ሂርጶ በጋራ ተመዝግቧል። አፕል ሙዚክ 13 ዘፈኖችን ይዘረዝራል፣ የአልበሙንም ቀን ግንቦት 1፣ 2004 ብሎ ያሳያል። የዘፈን ዝርዝሮች አለማየሁ ሂርጶን ከባይተዋር፣ ያስብሻል፣ ገና አሁን እና አታከር ከሪ ጋር ያገናኛሉ። እነዚህ ክሬዲቶች የተቀረጹ ሥራዎቹን ለሚያስሱ አድማጮች ጠቃሚ መነሻ ናቸው። በዚህ ድረ-ገጽ የተመረጡ ዘፈኖች የማዳመጫ አገናኞች ከአልበም መረጃ ጋር ቀርበዋል፤ ጎብኚዎችም ከዘፈን ስም ወይም ክሬዲት ወደ ቀረጻ መሄድ ይችላሉ። የሙዚቃ ዝርዝሩ አሁንም በማረጋገጥ ላይ ስለሆነ፣ ይህ የሕይወት ታሪክ የተረጋገጡ ዝርዝሮችን ከተጨማሪ ማረጋገጫ ከሚፈልጉ ነገሮች ይለያል፣ የተሟላ የሙዚቃ ዝርዝር ነው ብሎም አይገልጽም።",
     },
     connection: {
       en: "Through recordings and performances, Alemayehu Hirpo has remained part of the soundtrack for Ethiopian communities worldwide — a bridge between local musical language and diaspora memory.",
       am: "በቀረጻና በቀጥታ ትርኢቶች አለማየሁ ሂርጶ ለዓለም አቀፍ የኢትዮጵያ ማህበረሰቦች የሙዚቃ ድምጽ ሆኖ ቆይቷል — የአገር ቋንቋንና የስደተኛ ማስታወሻን የሚያገናኝ ድልድይ።",
+    },
+    catalogueNotes: {
+      en: "Song titles do not always appear in exactly the same romanized form across digital catalogues. For example, Yasebshale is also listed as Yasebeshal, and Ataker Keri appears with spelling variations. Release metadata can differ as well, so a date shown by one service may not match another listing. The site presents titles and links used for its selected tracks and notes alternates where helpful. This approach makes the catalogue easier to follow while leaving uncertain details open for confirmation instead of treating every platform entry as identical.",
+      am: "በዲጂታል ካታሎጎች ውስጥ የዘፈን ስሞች ሁልጊዜ በተመሳሳይ የላቲን ፊደል አጻጻፍ አይታዩም። ለምሳሌ ያስብሻል እንደ Yasebeshal ሊጻፍ ይችላል፤ አታከር ከሪም የተለያዩ አጻጻፎች አሉት። የልቀት መረጃም ሊለያይ ይችላል፤ በአንድ አገልግሎት የተጻፈ ቀን በሌላ ዝርዝር ከሚታየው ሊለይ ይችላል። ድረ-ገጹ ለተመረጡት ዘፈኖች የሚጠቀምባቸውን ስሞችና አገናኞች ያቀርባል፣ አስፈላጊ ሲሆንም ሌሎች አጻጻፎችን ያሳያል። ይህ አቀራረብ ዝርዝሩን ለመከታተል ቀላል ያደርገዋል፤ ያልተረጋገጡ ዝርዝሮችን ግን እንደ አንድ ዓይነት እውነታ ከመቁጠር ይልቅ ማረጋገጫ እስኪያገኙ ይጠብቃል።",
+    },
+    digitalPresence: {
+      en: "Listeners can find Alemayehu Hirpo’s work through recorded music and video. His artist catalogue is listed on Apple Music, and selected tracks are available on SoundCloud. The official YouTube channel gives viewers another place to find music and performances. This presence across formats helps preserve access to older recordings while making newer performance videos easy to discover. The site brings these routes together with the artist biography, event information, and news, so visitors can move between listening, watching, and learning about the work without relying on a single platform.",
+      am: "አድማጮች የአለማየሁ ሂርጶን ሥራ በቀረጻ ሙዚቃና በቪዲዮ ሊያገኙ ይችላሉ። የአርቲስቱ ካታሎግ በአፕል ሙዚክ ላይ ይገኛል፣ የተመረጡ ዘፈኖችም በሳውንድክላውድ ላይ ቀርበዋል። ይፋዊው የዩቲዩብ ቻናል ሙዚቃና ትርኢቶችን ለማግኘት ሌላ መንገድ ይሰጣል። በተለያዩ መልኮች መኖሩ የቆዩ ቀረጻዎችን ለማግኘት ይረዳል፣ አዳዲስ የትርኢት ቪዲዮዎችንም ማግኘት ያቀላል። ድረ-ገጹ እነዚህን መንገዶች ከሕይወት ታሪክ፣ ከዝግጅት መረጃና ከዜና ጋር ያገናኛል፤ ጎብኚዎችም በአንድ መድረክ ብቻ ሳይወሰኑ ማዳመጥ፣ ማየትና ስለ ሥራዎቹ መማር ይችላሉ።",
     },
   },
   images: {
