@@ -136,13 +136,39 @@ export function AboutContent() {
             titleAm="ፕሬስና ቃለ መጠይቆች"
             light
           />
-          <div className="border border-charcoal/10 px-8 py-12 text-center">
-            <p className="text-charcoal/60 italic leading-relaxed">
-              {t.pressPlaceholder}
-            </p>
-            <p className="mt-4 text-xs uppercase tracking-widest text-brass">
-              Editable placeholder
-            </p>
+          <div className="overflow-hidden border border-charcoal/15 bg-charcoal">
+            <div className="relative aspect-video">
+              <iframe
+                title={
+                  locale === "am"
+                    ? "ከአለማየሁ ሂርጶ ጋር ቃለ መጠይቅ"
+                    : "Interview with Alemayehu Hirpo"
+                }
+                src="https://www.youtube-nocookie.com/embed/_AJGebIsf1U"
+                className="absolute inset-0 h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <h3 className={cn("font-display text-xl text-ivory", script)}>
+                {locale === "am"
+                  ? "ቃለ መጠይቅ ከአለማየሁ ሂርጶ ጋር"
+                  : "Interview with Alemayehu Hirpo"}
+              </h3>
+              <a
+                href="https://youtu.be/_AJGebIsf1U"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-gold underline decoration-brass underline-offset-4 transition-colors hover:text-gold-soft"
+              >
+                {locale === "am"
+                  ? "በYouTube ላይ ይመልከቱ"
+                  : "Watch on YouTube"}
+              </a>
+            </div>
           </div>
         </Container>
       </section>

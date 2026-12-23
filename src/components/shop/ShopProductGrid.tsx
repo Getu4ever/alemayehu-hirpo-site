@@ -36,6 +36,7 @@ async function ShopProducts() {
           eyebrow="Printify"
           title="Live Catalogue"
           titleAm="ቀጥታ ካታሎግ"
+          description="Browse the catalogue, place your order online, and have your items delivered straight to you."
         />
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {printifyProducts.map((product) => (

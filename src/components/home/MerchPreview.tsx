@@ -20,6 +20,7 @@ export async function MerchPreview() {
             eyebrow="Shop"
             title="Live Catalogue"
             titleAm="ቀጥታ ካታሎግ"
+            description="Browse the catalogue, order online, and have your items delivered straight to you."
             className="mb-0"
           />
           <Button href="/shop" variant="secondary" className="mb-10 md:mb-14 shrink-0">
