@@ -59,8 +59,8 @@ export const artist = {
       am: "አለማየሁ ሂርጶ — በብዙዎች ዘንድ አሌክስ ሂርጶ በመባል የሚታወቅ — በልዩ ድምጹና በአማርኛ ዘፈኖቹ በኢትዮጵያና በውጭ አገር የሚኖሩ አድማጮችን ያነቃቃ ዘፋኝ ነው።",
     },
     beginnings: {
-      en: "Public profiles describe his career as beginning in the 1990s, with a run of early album releases that established him among Ethiopian music audiences. Exact birthplace, training details, and early band affiliations remain to be confirmed with official materials.",
-      am: "የሕዝብ መገለጫዎች የሙዚቃ ሥራው በ1990ዎቹ እንደጀመረ ይገልጻሉ፤ ቀደምት አልበሞች በኢትዮጵያ ሙዚቃ አድማጮች ዘንድ እንዲታወቅ አድርገውታል። የትውልድ ቦታ፣ የሥልጠና ዝርዝርና ቀደምት ባንድ ግንኙነቶች በይፋዊ መረጃ እስኪረጋገጡ ድረስ ይጠበቃሉ።",
+      en: "Born in Merkato, Addis Ababa, Alemayehu Hirpo grew up in Alemgena, Sebeta. His musical training took place at Alemgena Kinet and Kefitegna 5 in Merkato, Addis Ababa. Early in his career, he was affiliated with the band Take 5. Public profiles describe his recording career as beginning in the 1990s, with early album releases that established him among Ethiopian music audiences.",
+      am: "አለማየሁ ሂርጶ በአዲስ አበባ መርካቶ ተወልዶ በሰበታ አለምገና አድጓል። የሙዚቃ ሥልጠናውን በአዲስ አበባ መርካቶ በሚገኙት አለምገና ኪነትና ቀፌጠኛ 5 ወስዷል። በሙያው መጀመሪያ ዘመን ከቴክ 5 ባንድ ጋር ተባብሯል። የሕዝብ መገለጫዎች የቀረጻ ሥራው በ1990ዎቹ እንደጀመረና ቀደምት አልበሞቹም በኢትዮጵያ ሙዚቃ አድማጮች ዘንድ እንዳስተዋወቁት ይገልጻሉ።",
     },
     identity: {
       en: "His work is rooted in Ethiopian popular song traditions, with performances and recordings primarily in Amharic. Listeners often associate him with emotionally expressive vocals and melodies that speak to love, longing, and everyday life.",
