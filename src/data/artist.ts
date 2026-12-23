@@ -39,6 +39,10 @@ export const artist = {
     en: "Ethiopian singer and songwriter whose distinctive Amharic voice has moved audiences in Ethiopia and across the diaspora.",
     am: "በኢትዮጵያ እና በስደተኛ ማህበረሰብ ዘንድ በሚያንቀሳቅስ አማርኛ ድምጹ የታወቀ ዘፋኝና የዘፈን ጸሐፊ።",
   },
+  homepageGuide: {
+    en: "Explore Alemayehu Hirpo’s songs, performances, and stories throughout this site. The Music page brings together songs from Evangadi, the collaborative album with Gossaye Tesfaye, including Bayetware, Dezdemona, Yasebshale, and Lebego New. The Videos page features selected performances, while the Live page brings club nights and past appearances together. News shares updates as new music and future dates are confirmed, helping listeners find a direct route to listen, watch, and follow Alemayehu Hirpo’s work.",
+    am: "በዚህ ድረ-ገጽ የአለማየሁ ሂርጶን ዘፈኖች፣ ትርኢቶችና ታሪኮች ያስሱ። የሙዚቃ ገጹ ከጎሳዬ ተስፋዬ ጋር በተሰራው ኤቫንጋዲ አልበም ውስጥ ያሉ ባይተዋር፣ ዴዝዴሞና፣ ያስብሻል እና ለበጎ ነው የተባሉ ዘፈኖችን ያካትታል። የቪዲዮ ገጹ የተመረጡ ትርኢቶችን ያቀርባል፤ የቀጥታ ገጹ ደግሞ የክለብ ምሽቶችንና ያለፉ ትርኢቶችን ያሳያል። አዲስ ሙዚቃና የወደፊት የትርኢት ቀናት ሲረጋገጡ ዜናዎች ያሳውቃሉ፣ አድማጮችም ሙዚቃውን ለማዳመጥ፣ ቪዲዮዎችን ለማየትና ሥራዎቹን ለመከታተል ያግዛሉ።",
+  },
   manifesto: {
     en: "Ethiopian soul is not a style we borrow — it is the language we sing in. From Addis stages to diaspora living rooms, Alemayehu Hirpo carries Amharic melody as memory, celebration, and belonging. This site is the official home for that sound: the records, the nights, the stories still being written.",
     am: "የኢትዮጵያ ነፍስ የምንበደረው ዘይቤ አይደለም — የምንዘፍንበት ቋንቋ ነው። ከአዲስ አበባ መድረኮች እስከ ስደተኛ መኖሪያ ቤቶች፣ አለማየሁ ሂርጶ አማርኛ ዜማን እንደ ማስታወሻ፣ እንደ በዓል እና እንደ ትስስር ይዞ ይመጣል። ይህ ድረ-ገጽ የዚያ ድምጽ ይፋዊ መኖሪያ ነው፡ ቀረጻዎቹ፣ ምሽቶቹ፣ ገና እየተጻፉ ያሉ ታሪኮቹ።",

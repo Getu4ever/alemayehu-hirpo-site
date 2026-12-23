@@ -36,6 +36,11 @@ export function ArtistIntroduction() {
             >
               {bilingual(artist.biography.introduction)}
             </p>
+            <p
+              className={`leading-relaxed text-charcoal/70 mb-8 ${locale === "am" ? "amharic" : ""}`}
+            >
+              {bilingual(artist.homepageGuide)}
+            </p>
             <Button href="/about" variant="light">
               {t.readFullBio}
             </Button>
