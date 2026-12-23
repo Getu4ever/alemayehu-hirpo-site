@@ -26,7 +26,7 @@ const ethiopic = Noto_Sans_Ethiopic({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alemayehuhirpo.com"),
+  metadataBase: new URL("https://www.alemayehuhirpo.com"),
   title: {
     default: `${artist.name.en} | ${artist.name.am}`,
     template: `%s | ${artist.name.en}`,

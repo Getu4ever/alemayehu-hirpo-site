@@ -5,7 +5,7 @@ import { getAllNewsArticles } from "@/lib/news-store";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const base = "https://alemayehuhirpo.com";
+  const base = "https://www.alemayehuhirpo.com";
   const staticRoutes = [
     "",
     "/about",

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://alemayehuhirpo.com/sitemap.xml",
+    sitemap: "https://www.alemayehuhirpo.com/sitemap.xml",
   };
 }

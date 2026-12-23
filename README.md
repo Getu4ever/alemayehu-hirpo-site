@@ -77,7 +77,7 @@ Forms validate on the client and show integration-ready success messaging. Befor
 - Per-page metadata via `createPageMetadata`
 - Open Graph / Twitter cards using artist photography
 - `src/app/sitemap.ts` and `src/app/robots.ts`
-- Production domain is set to `https://alemayehuhirpo.com` in `metadataBase`, sitemap, and robots — connect that domain in Vercel when DNS is ready
+- Canonical production domain is `https://www.alemayehuhirpo.com`; the non-`www` domain redirects there
 
 ## Deployment
 
