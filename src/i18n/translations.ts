@@ -93,7 +93,7 @@ export const translations = {
     bookingInquiriesBody: "For concert bookings and event appearances, use the contact form.",
     contactForBooking: "Contact for Booking",
     palmyAlt: "Alex performing at Palmy Lounge Atlas",
-    passageAlt: "Alex performing at Passage Lounge",
+    passageAlt: "Alex performing at Password Lounge",
     tourEmptyTitle: "Next dates TBA",
     tourEmptyBody:
       "No tour dates are scheduled yet. Join Live Events for club nights, or write for booking. When the road opens, the dates will live here first.",
@@ -218,7 +218,7 @@ export const translations = {
     bookingInquiriesBody: "ለኮንሰርት ቦታ ማስያዝና ለዝግጅት ጥያቄዎች የእውቂያ ቅጹን ይጠቀሙ።",
     contactForBooking: "ለቦታ ማስያዝ ያግኙን",
     palmyAlt: "አሌክስ በፓልሚ ላውንጅ አትላስ ሲያቀነቅን",
-    passageAlt: "አሌክስ በፓሴጅ ላውንጅ ሲያቀነቅን",
+    passageAlt: "አሌክስ በፓስወርድ ላውንጅ ሲያቀነቅን",
     tourEmptyTitle: "ቀጣይ ቀናት በቅርቡ",
     tourEmptyBody:
       "እስካሁን የጉብኝት ቀናት አልተያዙም። ለክለብ ምሽቶች Live Events ይመልከቱ፤ ለቦታ ማስያዝ ያግኙን። መንገዱ ሲከፈት ቀናቱ እዚህ መጀመሪያ ይታያሉ።",

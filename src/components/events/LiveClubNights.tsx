@@ -31,7 +31,7 @@ export function LiveClubNights() {
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal via-charcoal/65 to-charcoal/10" />
           <p className="text-xs uppercase tracking-[0.28em] text-gold">{t.everySaturdayBole}</p>
           <h3 className="mt-4 font-display text-4xl text-ivory md:text-5xl">{t.saturdayLive}</h3>
-          <p className="mt-3 text-xl text-ivory/90">Passage Lounge</p>
+          <p className="mt-3 text-xl text-ivory/90">Password Lounge</p>
           <p className="mt-1 text-sm text-muted">Bole</p>
           <div className="mt-7 h-px w-16 bg-gold" />
           <p className="mt-5 text-sm uppercase tracking-[0.16em] text-brass">{t.alexLiveInHouse}</p>
