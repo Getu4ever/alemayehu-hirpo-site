@@ -4,7 +4,12 @@ import fs from "fs";
 import path from "path";
 
 const GALLERY_STORE_PATH = "gallery/custom-gallery.json";
-const LOCAL_STORE_FILE = path.join(process.cwd(), ".next", "cache", "custom-gallery.json");
+// Keep local edits outside Next's disposable build/cache directory.
+const LOCAL_STORE_FILE = path.join(process.cwd(), "data", "gallery-edits.json");
+const VALID_CATEGORIES = new Set(staticGalleryItems.map((item) => item.category));
+for (const item of ["portrait", "concert", "studio", "promo", "club-nights", "behind-the-scenes", "archival", "fans", "with-fans", "with-artists"] as const) {
+  VALID_CATEGORIES.add(item);
+}
 
 function blobConfigured() {
   return Boolean(
@@ -22,51 +27,69 @@ export type GalleryEdit = {
 };
 
 export async function getStoredGalleryEdits(): Promise<Record<string, GalleryEdit>> {
-  // Try local cache first if blob is suspended or unconfigured
-  try {
-    if (fs.existsSync(LOCAL_STORE_FILE)) {
-      const data = fs.readFileSync(LOCAL_STORE_FILE, "utf8");
-      return JSON.parse(data);
-    }
-  } catch {}
-
-  if (!blobConfigured()) return {};
-  try {
+  if (blobConfigured()) {
     const { blobs } = await list({ prefix: GALLERY_STORE_PATH, limit: 1 });
     const match = blobs.find((b) => b.pathname === GALLERY_STORE_PATH);
     if (!match) return {};
     const res = await fetch(match.url, { cache: "no-store" });
-    if (!res.ok) return {};
+    if (!res.ok) throw new Error("Could not read gallery changes from Vercel Blob.");
     return (await res.json()) as Record<string, GalleryEdit>;
-  } catch {
+  }
+
+  try {
+    if (!fs.existsSync(LOCAL_STORE_FILE)) return {};
+    return JSON.parse(fs.readFileSync(LOCAL_STORE_FILE, "utf8")) as Record<string, GalleryEdit>;
+  } catch (error) {
+    console.error("Failed to read local gallery edits:", error);
     return {};
   }
 }
 
 export async function saveGalleryEdits(edits: Record<string, GalleryEdit>) {
-  // Always save locally so edits persist immediately
-  try {
-    const dir = path.dirname(LOCAL_STORE_FILE);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(LOCAL_STORE_FILE, JSON.stringify(edits, null, 2), "utf8");
-  } catch (err) {
-    console.error("Failed to write local gallery edits:", err);
+  const safeEdits: Record<string, GalleryEdit> = {};
+  for (const item of staticGalleryItems) {
+    const edit = edits[item.id];
+    if (!edit || !VALID_CATEGORIES.has(edit.category)) continue;
+    safeEdits[item.id] = {
+      category: edit.category,
+      ...(typeof edit.titleEn === "string" ? { titleEn: edit.titleEn } : {}),
+      ...(typeof edit.titleAm === "string" ? { titleAm: edit.titleAm } : {}),
+      ...(typeof edit.descEn === "string" ? { descEn: edit.descEn } : {}),
+      ...(typeof edit.descAm === "string" ? { descAm: edit.descAm } : {}),
+    };
   }
 
-  // Attempt blob save if configured, but do not crash if suspended
-  if (!blobConfigured()) return;
-  try {
-    await put(GALLERY_STORE_PATH, JSON.stringify(edits, null, 2), {
+  // Blob is authoritative on Vercel and on local installs with a linked store.
+  // Do not report success when a configured remote write fails.
+  if (blobConfigured()) {
+    await put(GALLERY_STORE_PATH, JSON.stringify(safeEdits, null, 2), {
       access: "public",
       contentType: "application/json",
       addRandomSuffix: false,
       allowOverwrite: true,
     });
-  } catch (err: any) {
-    console.warn("Vercel Blob save skipped/failed (store may be suspended):", err?.message);
+
+    // A successful upload response is not enough: confirm the canonical blob
+    // can be listed and read before telling the admin the changes are saved.
+    const persistedEdits = await getStoredGalleryEdits();
+    if (JSON.stringify(persistedEdits) !== JSON.stringify(safeEdits)) {
+      throw new Error("Gallery changes were uploaded but could not be verified. Please try saving again.");
+    }
   }
+
+  // Mirror edits locally for persistence while developing without Blob.
+  try {
+    const dir = path.dirname(LOCAL_STORE_FILE);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(LOCAL_STORE_FILE, JSON.stringify(safeEdits, null, 2), "utf8");
+  } catch (err) {
+    console.error("Failed to write local gallery edits:", err);
+    if (!blobConfigured()) throw new Error("Could not save gallery changes locally.");
+  }
+
+  return safeEdits;
 }
 
 export async function getFullGalleryItems(): Promise<GalleryItem[]> {

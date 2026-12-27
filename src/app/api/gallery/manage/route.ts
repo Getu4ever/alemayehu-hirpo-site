@@ -2,8 +2,13 @@ import { NextResponse } from "next/server";
 import { getStoredGalleryEdits, saveGalleryEdits } from "@/lib/gallery-store";
 
 export async function GET() {
-  const edits = await getStoredGalleryEdits();
-  return NextResponse.json({ edits });
+  try {
+    const edits = await getStoredGalleryEdits();
+    return NextResponse.json({ edits });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Could not load gallery changes.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }
 
 export async function POST(req: Request) {
@@ -15,9 +20,13 @@ export async function POST(req: Request) {
     if (!adminSecret || secret !== adminSecret) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    await saveGalleryEdits(body.edits);
-    return NextResponse.json({ success: true });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Failed to save" }, { status: 500 });
+    if (!body.edits || typeof body.edits !== "object" || Array.isArray(body.edits)) {
+      return NextResponse.json({ error: "Gallery edits must be an object." }, { status: 400 });
+    }
+    const edits = await saveGalleryEdits(body.edits);
+    return NextResponse.json({ success: true, edits });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to save";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

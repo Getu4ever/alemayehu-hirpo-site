@@ -7,19 +7,27 @@ import { galleryItems, galleryCategories, type GalleryItem } from "@/data/galler
 export function GalleryPanel({ secret }: { secret: string }) {
   const [edits, setEdits] = useState<Record<string, { category: GalleryItem["category"]; titleEn?: string; titleAm?: string; descEn?: string; descAm?: string }>>({});
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/gallery/manage")
-      .then((res) => res.json())
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not load saved gallery changes.");
+        return data;
+      })
       .then((data) => {
         if (data.edits) setEdits(data.edits);
       })
-      .catch(() => {});
+      .catch((err: unknown) =>
+        setMessage(err instanceof Error ? err.message : "Could not load saved gallery changes."),
+      )
+      .finally(() => setLoading(false));
   }, []);
-  const handleUpdate = (id: string, field: string, value: string) => {
+  const handleUpdate = (id: string, category: GalleryItem["category"], field: string, value: string) => {
     setEdits((prev) => {
-      const existing = prev[id] || { category: "portrait" };
+      const existing = prev[id] || { category };
       return {
         ...prev,
         [id]: {
@@ -45,9 +53,10 @@ export function GalleryPanel({ secret }: { secret: string }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save");
-      setMessage("Gallery changes saved successfully!");
-    } catch (err: any) {
-      setMessage(err.message || "Failed to save changes.");
+      setEdits(data.edits);
+      setMessage("Gallery changes saved and verified successfully.");
+    } catch (err: unknown) {
+      setMessage(err instanceof Error ? err.message : "Failed to save changes.");
     } finally {
       setSaving(false);
     }
@@ -65,10 +74,10 @@ export function GalleryPanel({ secret }: { secret: string }) {
         <button
           type="button"
           onClick={handleSaveAll}
-          disabled={saving}
+          disabled={saving || loading}
           className="bg-gold text-charcoal px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold-soft transition-colors disabled:opacity-50"
         >
-          {saving ? "Saving..." : "Save All Gallery Changes"}
+          {loading ? "Loading saved changes..." : saving ? "Saving..." : "Save All Gallery Changes"}
         </button>
       </div>
 
@@ -98,7 +107,7 @@ export function GalleryPanel({ secret }: { secret: string }) {
                 </label>
                 <select
                   value={category}
-                  onChange={(e) => handleUpdate(item.id, "category", e.target.value)}
+                  onChange={(e) => handleUpdate(item.id, item.category, "category", e.target.value)}
                   className="w-full bg-surface border border-border px-3 py-2 text-xs text-ivory focus:outline-gold"
                 >
                   {galleryCategories
@@ -119,7 +128,7 @@ export function GalleryPanel({ secret }: { secret: string }) {
                   type="text"
                   placeholder="Photo title"
                   value={current.titleEn ?? item.title?.en ?? ""}
-                  onChange={(e) => handleUpdate(item.id, "titleEn", e.target.value)}
+                  onChange={(e) => handleUpdate(item.id, item.category, "titleEn", e.target.value)}
                   className="w-full bg-surface border border-border px-3 py-2 text-xs text-ivory focus:outline-gold"
                 />
               </div>
@@ -132,7 +141,7 @@ export function GalleryPanel({ secret }: { secret: string }) {
                   rows={2}
                   placeholder="Short description"
                   value={current.descEn ?? item.description?.en ?? ""}
-                  onChange={(e) => handleUpdate(item.id, "descEn", e.target.value)}
+                  onChange={(e) => handleUpdate(item.id, item.category, "descEn", e.target.value)}
                   className="w-full bg-surface border border-border px-3 py-2 text-xs text-ivory focus:outline-gold resize-none"
                 />
               </div>
