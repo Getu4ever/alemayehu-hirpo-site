@@ -72,7 +72,7 @@ export const releases: Release[] = [
     streaming: {
       appleMusic: "https://music.apple.com/us/album/evangadi/1449995177",
       spotify: null,
-      soundcloud: "https://soundcloud.com/alemayehu_hirpo/sets/alemayehu-hirpo",
+      soundcloud: "https://soundcloud.com/alemayehu_hirpo",
       youtube: "https://www.youtube.com/@AlemayehuHirpoET",
     },
     featured: true,

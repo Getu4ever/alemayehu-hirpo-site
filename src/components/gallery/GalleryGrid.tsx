@@ -13,16 +13,20 @@ import { cn } from "@/lib/utils";
 
 export function GalleryGrid({
   fanItems = [],
+  officialItems,
 }: {
   fanItems?: GalleryItem[];
+  officialItems?: GalleryItem[];
 }) {
   const { bilingual } = useLanguage();
   const [filter, setFilter] = useState<string>("all");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
+  const itemsToUse = officialItems || galleryItems;
+
   const allItems = useMemo(
-    () => [...fanItems, ...galleryItems],
-    [fanItems],
+    () => [...fanItems, ...itemsToUse],
+    [fanItems, itemsToUse],
   );
 
   const filtered = useMemo(() => {
@@ -30,10 +34,7 @@ export function GalleryGrid({
     return allItems.filter((item) => item.category === filter);
   }, [allItems, filter]);
 
-  const visibleCategories = useMemo(() => {
-    if (fanItems.length) return galleryCategories;
-    return galleryCategories.filter((cat) => cat.id !== "fans");
-  }, [fanItems.length]);
+  const visibleCategories = galleryCategories;
 
   return (
     <div>

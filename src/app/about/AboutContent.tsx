@@ -42,8 +42,8 @@ export function AboutContent() {
           <div className="grid gap-16 lg:grid-cols-2">
             <div>
               <SectionHeading
-                title={t.beginnings}
-                titleAm="መጀመሪያ"
+                title="Childhood Foundations"
+                titleAm="የልጅነት መሠረት"
                 className="mb-6"
               />
               <p className={cn("text-muted leading-relaxed", script)}>
@@ -52,8 +52,8 @@ export function AboutContent() {
             </div>
             <div>
               <SectionHeading
-                title={t.musicalIdentity}
-                titleAm="የሙዚቃ ማንነት"
+                title="Versatility & Merkato"
+                titleAm="ሁለገብ ክህሎት እና መርካቶ"
                 className="mb-6"
               />
               <p className={cn("text-muted leading-relaxed", script)}>
@@ -62,8 +62,8 @@ export function AboutContent() {
             </div>
             <div>
               <SectionHeading
-                title={t.notableWorks}
-                titleAm="ታዋቂ ሥራዎች"
+                title="Album Journey & Collaborations"
+                titleAm="የአልበም ጉዞ እና የትብብር ስኬቶች"
                 className="mb-6"
               />
               <p className={cn("text-muted leading-relaxed", script)}>
@@ -72,8 +72,8 @@ export function AboutContent() {
             </div>
             <div>
               <SectionHeading
-                title={t.connection}
-                titleAm="ከአድማጮች ጋር ትስስር"
+                title="International Stages"
+                titleAm="ከመርካቶ እስከ ዓለም አቀፍ መድረኮች"
                 className="mb-6"
               />
               <p className={cn("text-muted leading-relaxed", script)}>
@@ -82,8 +82,8 @@ export function AboutContent() {
             </div>
             <div>
               <SectionHeading
-                title="Catalogue Notes"
-                titleAm="የካታሎግ ማስታወሻዎች"
+                title="19-Year Exile & 2024 Comeback"
+                titleAm="የ19 ዓመቱ የስደት ፈተና እና የ2016 ትንሣኤ"
                 className="mb-6"
               />
               <p className={cn("text-muted leading-relaxed", script)}>
@@ -92,8 +92,8 @@ export function AboutContent() {
             </div>
             <div>
               <SectionHeading
-                title="Listening Today"
-                titleAm="ዛሬ ሙዚቃውን ማግኘት"
+                title="Today & Tomorrow"
+                titleAm="ዛሬ እና ነገ"
                 className="mb-6"
               />
               <p className={cn("text-muted leading-relaxed", script)}>
@@ -101,31 +101,44 @@ export function AboutContent() {
               </p>
             </div>
           </div>
+          <div className="mt-16 border-t border-border pt-12 text-center">
+            <p className={cn("font-display text-xl md:text-2xl text-gold max-w-3xl mx-auto italic leading-relaxed", script)}>
+              {locale === "am"
+                ? "የእርሱ ጉዞ የተሰጥኦ፣ የጽናት፣ የቁርጠኝነት እና ለሙዚቃ የነበረው የማያወላውል ፍቅር ማሳያ ነው — በመርካቶ የጀመረው እና እስከ ዓለም አድረሶ የሚቀጥለው ጉዞ።"
+                : "“His journey is a testament to talent, resilience, dedication, and an unwavering love for music — a journey that began in Merkato and continues to reach audiences around the world.”"}
+            </p>
+          </div>
         </Container>
       </section>
 
       <section className="section-pad">
         <Container>
           <SectionHeading
-            title={t.careerTimeline}
-            titleAm="የሙያ ጊዜ መስመር"
+            title="Stage Collaborators & Veteran Artists"
+            titleAm="አርቲስት አለማየሁ ሂርጶ መድረክ ከተጋራቸው አርቲስቶች"
           />
-          <ol className="relative border-l border-border ml-3 space-y-10">
-            {artist.milestones.map((milestone) => (
-              <li key={milestone.year} className="pl-8 relative">
-                <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-gold" />
-                <p className="text-xs uppercase tracking-[0.22em] text-gold mb-2">
-                  {milestone.year}
-                </p>
-                <h3 className={cn("font-display text-2xl text-ivory mb-2", script)}>
-                  {bilingual(milestone.title)}
-                </h3>
-                <p className={cn("text-muted leading-relaxed max-w-2xl", script)}>
-                  {bilingual(milestone.description)}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <div className="grid gap-8 md:grid-cols-2 mt-8">
+            <div className="border border-border bg-surface/40 p-6">
+              <h3 className="font-display text-xl text-gold mb-3">
+                {locale === "am" ? "አንጋፋ አርቲስቶች" : "Distinguished Veteran Artists"}
+              </h3>
+              <p className={cn("text-muted leading-relaxed text-sm", script)}>
+                {locale === "am"
+                  ? "ዶ/ር ጥላሁን ገሰሰ፣ ዶ/ር አሊ ቢራ፣ መሃሙድ አህመድ፣ አለማየሁ እሸቴ፣ ታምራት ሞላ፣ ቴድሮስ ታደሰ፣ አረጋኸኝ ወራሽ፣ ተፈራ ነጋሽ፣ ተሾመ ወልዴ፣ አስቴር አወቀ፣ እጅጋየሁ ሺባባው (ጂጂ)፣ ሀመልማል አባተ፣ ህብስት ጥሩነህ፣ ፍቅረ አዲስ ነቃ ጥበብ፣ አለም ከበደ፣ ንዋይ ደበበ፣ ኤፍሬም ታምሩ፣ ተስፋዬ ካሳ፣ ግርማ ተፈራ፣ ሃይልዬ ታደሰ፣ ፋሲካ ዲሚትሪ፣ አዳነ ተካ፣ ከበደ አጃሞ፣ አበበ ተካ፣ ሀይለየሱስ ግርማ፣ ታደሰ ሳሮ"
+                  : "Dr. Tilahun Gessesse, Dr. Ali Birra, Mahmoud Ahmed, Alemayehu Eshete, Tamrat Mola, Tewodros Tadesse, Aregahegn Werash, Tefera Negash, Teshome Wolde, Aster Aweke, Ejigayehu Shibabaw (Gigi), Hamelmal Abate, Hibist Tiruneh, Fikre Addis Neka Tibeb, Alem Kebede, Nway Debebe, Ephrem Tamiru, Tesfaye Kassa, Girma Tefera, Haylie Tadesse, Fasika Dimitri, Adane Teka, Kebede Ajamo, Abebe Teka, Haileyesus Girma, Tadesse Saro"}
+              </p>
+            </div>
+            <div className="border border-border bg-surface/40 p-6">
+              <h3 className="font-display text-xl text-gold mb-3">
+                {locale === "am" ? "የዘመኑና የወጣት አርቲስቶች" : "Contemporary & Emerging Artists"}
+              </h3>
+              <p className={cn("text-muted leading-relaxed text-sm", script)}>
+                {locale === "am"
+                  ? "ላፎንቴን፣ ጎሳዬ ተስፋዬ፣ አብዱ ኪያር፣ ማዲንጎ አፈወርቅ፣ ይርዳው ጤናው፣ እዮብ መኮንን፣ ታምራት ደስታ፣ ጥበቡ ወርቅዬ፣ እንዳለ አድምቄ፣ ጌዲዮን ዳንኤል፣ ሃይማኖት ግርማ፣ ትግስት አፈወርቅ፣ አሚር ዳኦድ፣ ትንሳኤ ጎበና፣ ሳምቮድ ሳሚ እና ሌሎችም በርካታ ወጣት የኪነ ጥበብ ባለሙያዎች።"
+                  : "LaFontaine, Gosaye Tesfaye, Abdu Kiar, Madingo Afework, Yirdaw Tenaw, Eyob Mekonnen, Tamrat Desta, Tibebu Workiye, Endale Adimke, Gideon Daniel, Haymanot Girma, Tigist Afework, Amir Daoud, Tinsae Gobena, Samvod Sami, and many emerging younger-generation Ethiopian artists."}
+              </p>
+            </div>
+          </div>
         </Container>
       </section>
 

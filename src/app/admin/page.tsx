@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AdminGate } from "@/components/admin/AdminGate";
 import { FanGalleryPanel } from "@/components/admin/FanGalleryPanel";
 import { NewsPanel } from "@/components/admin/NewsPanel";
+import { GalleryPanel } from "@/components/admin/GalleryPanel";
 
 const tools = [
   {
@@ -17,6 +18,11 @@ const tools = [
     body: "Review, approve, reject, or permanently delete fan gallery uploads.",
   },
   {
+    href: "#manage-gallery",
+    title: "Manage gallery",
+    body: "Categorize, title, and describe official gallery photos.",
+  },
+  {
     href: "/news",
     title: "Public news",
     body: "Preview how posts appear to visitors.",
@@ -24,7 +30,7 @@ const tools = [
   {
     href: "/gallery",
     title: "Public gallery",
-    body: "Preview approved fan photos on the live gallery page.",
+    body: "Preview approved fan photos and official gallery on the live page.",
   },
 ] as const;
 
@@ -83,6 +89,10 @@ export default function AdminPage() {
 
             <div id="fan-gallery">
               <FanGalleryPanel secret={secret} />
+            </div>
+
+            <div id="manage-gallery">
+              <GalleryPanel secret={secret} />
             </div>
           </div>
         </main>

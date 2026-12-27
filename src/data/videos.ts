@@ -151,6 +151,96 @@ export const videos: Video[] = [
     verified: true,
   },
   {
+    id: "live-event-04yepynytfw",
+    title: {
+      en: "Live Event Performance 1",
+      am: "ቀጥታ የሙዚቃ ትርኢት 1",
+    },
+    description: {
+      en: "Live performance recording from Alemayehu Hirpo's stage show.",
+      am: " ከአለማየሁ ሂርጶ መድረክ ትርኢት የተቀረጸ ቀጥታ ዝግጅት።",
+    },
+    category: "live",
+    ...yt("04YepyNyTFw"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
+    id: "live-event-qvznintvufg",
+    title: {
+      en: "Shalala — Live Performance",
+      am: "ሻላላ — ቀጥታ ትርኢት",
+    },
+    description: {
+      en: "Live performance of Shalala.",
+      am: "የሻላላ ቀጥታ ትርኢት።",
+    },
+    category: "live",
+    ...yt("qVZNiNtVuFg"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
+    id: "live-event-xhypn1sfd1y",
+    title: {
+      en: "Man Beye - Live performance",
+      am: "ማን ብዬ — ቀጥታ ትርኢት",
+    },
+    description: {
+      en: "Live performance clip from Alemayehu Hirpo.",
+      am: "ከአለማየሁ ሂርጶ የቀጥታ ሙዚቃ ትርኢት።",
+    },
+    category: "live",
+    ...yt("xhYPn1Sfd1Y"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
+    id: "live-event-z6u9chou3da",
+    title: {
+      en: "Temechesh Wey — Live Performance",
+      am: "ተመቸሽ ወይ — ቀጥታ ትርኢት",
+    },
+    description: {
+      en: "Live performance of Temechesh Wey.",
+      am: "የተመቸሽ ወይ ቀጥታ ትርኢት።",
+    },
+    category: "live",
+    ...yt("Z6u9choU3dA"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
+    id: "live-event-8tbe4v8mqka",
+    title: {
+      en: "Lebego New — Live Performance",
+      am: "ለበጎ ነው — ቀጥታ ትርኢት",
+    },
+    description: {
+      en: "Live performance of Lebego New.",
+      am: "የለበጎ ነው ቀጥታ ትርኢት።",
+    },
+    category: "live",
+    ...yt("8tBE4V8MqkA"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
+    id: "live-event-4l7yulsiboq",
+    title: {
+      en: "Yasebeshal — Live Performance",
+      am: "ያስብሻል — ቀጥታ ትርኢት",
+    },
+    description: {
+      en: "Live performance of Yasebeshal.",
+      am: "የያስብሻል ቀጥታ ትርኢት።",
+    },
+    category: "live",
+    ...yt("4l7yULsiBOQ"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
     id: "interview-seifu-baytewar",
     title: {
       en: "Interview on Seifu — Baytewar & Exile Years",
@@ -177,6 +267,21 @@ export const videos: Video[] = [
     },
     category: "interview",
     ...yt("6AudwDV1TfU"),
+    releaseDate: null,
+    verified: true,
+  },
+  {
+    id: "interview-new-vjriy705j",
+    title: {
+      en: "Interview & Conversation — Alemayehu Hirpo",
+      am: "ቃለ መጠይቅና ውይይት — አለማየሁ ሂርጶ",
+    },
+    description: {
+      en: "Exclusive interview and conversation with Alemayehu Hirpo.",
+      am: "ልዩ ቃለ መጠይቅና ውይይት ከአለማየሁ ሂርጶ ጋር።",
+    },
+    category: "interview",
+    ...yt("VJRIY705j_s"),
     releaseDate: null,
     verified: true,
   },
@@ -302,6 +407,7 @@ export const videoCategories: {
   { id: "new-single", label: { en: "New Singles", am: "አዲስ ሲንግሎች" } },
   { id: "music-video", label: { en: "Music Videos", am: "ሙዚቃ ቪዲዮዎች" } },
   { id: "lyric", label: { en: "Lyric Videos", am: "የግጥም ቪዲዮዎች" } },
+  { id: "live", label: { en: "Live Events", am: "ቀጥታ ዝግጅቶች" } },
   { id: "interview", label: { en: "Interviews", am: "ቃለ መጠይቆች" } },
   {
     id: "behind-the-scenes",

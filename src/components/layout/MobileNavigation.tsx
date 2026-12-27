@@ -22,7 +22,7 @@ export function MobileNavigation({
   return (
     <div
       id="mobile-nav"
-      className="lg:hidden border-t border-border bg-charcoal animate-fade-in"
+      className="lg:hidden border-t border-border bg-charcoal animate-fade-in max-h-[calc(100vh-var(--header-height))] overflow-y-auto"
     >
       <nav
         className="mx-auto max-w-7xl px-5 py-6 flex flex-col gap-1"

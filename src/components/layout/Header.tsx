@@ -46,7 +46,7 @@ export function Header() {
           : "bg-gradient-to-b from-charcoal/85 to-transparent",
       )}
     >
-      <div className="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between gap-2 xl:gap-4 px-4 sm:px-8">
         <Link
           href="/"
           className="group flex flex-col leading-none"
@@ -61,7 +61,7 @@ export function Header() {
         </Link>
 
         <nav
-          className="hidden lg:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-0 xl:gap-1"
           aria-label="Primary"
         >
           {mainNav.map((item) => {
@@ -74,7 +74,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-3 py-2 text-xs uppercase tracking-[0.16em] transition-colors min-h-11 inline-flex items-center",
+                  "px-2 xl:px-3 py-2 text-[10px] xl:text-xs uppercase tracking-[0.12em] xl:tracking-[0.16em] transition-colors min-h-11 inline-flex items-center",
                   active
                     ? "text-ethio-yellow"
                     : "text-ivory/75 hover:text-ethio-yellow",

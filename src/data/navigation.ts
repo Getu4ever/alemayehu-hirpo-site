@@ -1,6 +1,8 @@
 export const mainNav = [
   { href: "/", label: { en: "Home", am: "መነሻ" } },
   { href: "/music", label: { en: "Music", am: "ሙዚቃ" } },
+  { href: "/videos", label: { en: "Videos", am: "ቪዲዮዎች" } },
+  { href: "/gallery", label: { en: "Gallery", am: "ጋለሪ" } },
   { href: "/news", label: { en: "News", am: "ዜና" } },
   { href: "/events", label: { en: "Live", am: "ቀጥታ" } },
   { href: "/tour", label: { en: "Tour", am: "ጉብኝት" } },
