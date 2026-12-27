@@ -93,7 +93,15 @@ export async function saveGalleryEdits(edits: Record<string, GalleryEdit>) {
 }
 
 export async function getFullGalleryItems(): Promise<GalleryItem[]> {
-  const edits = await getStoredGalleryEdits();
+  let edits: Record<string, GalleryEdit> = {};
+  try {
+    edits = await getStoredGalleryEdits();
+  } catch (error) {
+    // Keep the public gallery available if the remote store is temporarily
+    // unavailable. Admin reads and writes remain strict so they surface errors.
+    console.error("Could not load gallery edits; using the bundled gallery data:", error);
+  }
+
   return staticGalleryItems.map((item) => {
     const edit = edits[item.id];
     if (edit) {
