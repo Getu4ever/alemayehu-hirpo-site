@@ -27,6 +27,7 @@ export function ContactForm() {
   const [form, setForm] = useState<FormState>(initial);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [sending, setSending] = useState(false);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -36,23 +37,31 @@ export function ContactForm() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (sending) return;
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setError(t.formError);
       return;
     }
 
     setError(null);
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    }).catch(() => null);
-    if (!response?.ok) {
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!response.ok) {
+        setError(t.contactSubmitError);
+        return;
+      }
+      setSuccess(true);
+      setForm(initial);
+    } catch {
       setError(t.contactSubmitError);
-      return;
+    } finally {
+      setSending(false);
     }
-    setSuccess(true);
-    setForm(initial);
   }
 
   const inquiryOptions = Object.entries(t.inquiryTypes) as [string, string][];
@@ -128,7 +137,9 @@ export function ContactForm() {
         <p className="text-xs text-muted leading-relaxed">{t.contactDeliveryNote}</p>
       )}
 
-      <Button type="submit">{t.sendMessage}</Button>
+      <Button type="submit" disabled={sending}>
+        {sending ? t.newsletterSending : t.sendMessage}
+      </Button>
     </form>
   );
 }

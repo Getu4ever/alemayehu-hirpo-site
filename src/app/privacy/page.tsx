@@ -30,10 +30,10 @@ export default function PrivacyPage() {
                 Contact messages
               </h2>
               <p>
-                The contact form opens your own email application with a drafted
-                message. Nothing from that form is stored on this website’s
-                servers. Use it for bookings, media, partnerships, and fan
-                questions.
+                Contact form submissions are emailed to our management team at
+                info@alemayehuhirpo.com. We may also send a receipt confirmation
+                to the email address you provide. Messages are used to respond
+                to bookings, media, partnerships, and fan questions.
               </p>
             </div>
             <div>

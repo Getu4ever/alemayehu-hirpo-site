@@ -22,26 +22,32 @@ export async function POST(request: Request) {
     return Response.json({ error: "Email delivery is not configured." }, { status: 503 });
   }
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [inbox],
-      subject: "New newsletter subscription",
-      text: `A visitor subscribed to the Alemayehu Hirpo newsletter.\n\nEmail: ${email.trim()}`,
-      reply_to: email.trim(),
-    }),
-  });
+  try {
+    const normalizedEmail = email.trim();
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [inbox],
+        subject: "New newsletter subscription",
+        text: `A visitor subscribed to the Alemayehu Hirpo newsletter.\n\nEmail: ${normalizedEmail}`,
+        reply_to: normalizedEmail,
+      }),
+    });
 
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    console.error("Newsletter delivery failed:", response.status, detail);
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      console.error("Newsletter delivery failed:", response.status, detail);
+      return Response.json({ error: "Unable to submit subscription." }, { status: 502 });
+    }
+
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error("Newsletter delivery failed:", error);
     return Response.json({ error: "Unable to submit subscription." }, { status: 502 });
   }
-
-  return Response.json({ success: true });
 }
