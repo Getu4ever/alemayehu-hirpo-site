@@ -88,10 +88,16 @@ async function writeIndex(items: FanSubmission[]) {
 export async function readApprovedFanGallery(): Promise<GalleryItem[]> {
   if (!blobConfigured()) return [];
   try {
-    return await readJsonBlob<GalleryItem[]>(APPROVED_PATH, []);
+    return await readApprovedFanGalleryForAdmin();
   } catch {
     return [];
   }
+}
+
+/** Strict approved-gallery read for admin writes, where a failed read must not
+ * be mistaken for an empty list and overwrite approved content. */
+export async function readApprovedFanGalleryForAdmin(): Promise<GalleryItem[]> {
+  return readJsonBlob<GalleryItem[]>(APPROVED_PATH, []);
 }
 
 async function writeApprovedFanGallery(items: GalleryItem[]) {
@@ -243,7 +249,7 @@ export async function approveFanSubmission(id: string) {
     }
   }
 
-  const approved = await readApprovedFanGallery();
+  const approved = await readApprovedFanGalleryForAdmin();
   const galleryItem: GalleryItem = {
     id: `fan-${submission.id}`,
     src: publicSrc!,
@@ -309,7 +315,7 @@ export async function deleteFanSubmission(id: string) {
   items.splice(index, 1);
   await writeIndex(items);
 
-  const approved = await readApprovedFanGallery();
+  const approved = await readApprovedFanGalleryForAdmin();
   const nextApproved = approved.filter((item) => item.id !== `fan-${id}`);
   if (nextApproved.length !== approved.length) {
     await writeApprovedFanGallery(nextApproved);

@@ -41,6 +41,9 @@ export function ImageLightbox({
 
   if (!item) return null;
 
+  const title = item.title ? bilingual(item.title) : "";
+  const description = item.description ? bilingual(item.description) : "";
+
   return (
     <div
       className="fixed inset-0 z-[100] bg-charcoal/95 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
@@ -96,9 +99,17 @@ export function ImageLightbox({
         <ChevronRight size={28} />
       </button>
 
-      <p className="absolute bottom-6 left-0 right-0 text-center text-sm text-muted px-4">
-        {bilingual(item.alt)} · {index + 1} / {items.length}
-      </p>
+      <div className="absolute bottom-4 left-0 right-0 px-14 text-center">
+        {title ? (
+          <p className="font-display text-lg text-ivory">{title}</p>
+        ) : null}
+        {description ? (
+          <p className="mx-auto mt-1 max-w-2xl text-sm text-ivory/80">{description}</p>
+        ) : null}
+        <p className="mt-2 text-xs text-muted">
+          {bilingual(item.alt)} · {index + 1} / {items.length}
+        </p>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { getStoredGalleryEdits, saveGalleryEdits } from "@/lib/gallery-store";
+import {
+  getStoredGalleryEdits,
+  saveGalleryEdits,
+  type GalleryEdit,
+} from "@/lib/gallery-store";
+import { readApprovedFanGalleryForAdmin } from "@/lib/fan-gallery";
 
 export async function GET() {
   try {
@@ -23,7 +28,12 @@ export async function POST(req: Request) {
     if (!body.edits || typeof body.edits !== "object" || Array.isArray(body.edits)) {
       return NextResponse.json({ error: "Gallery edits must be an object." }, { status: 400 });
     }
-    const edits = await saveGalleryEdits(body.edits);
+    const storedEdits = await getStoredGalleryEdits();
+    const approvedFanItems = await readApprovedFanGalleryForAdmin();
+    const edits = await saveGalleryEdits(
+      { ...storedEdits, ...(body.edits as Record<string, GalleryEdit>) },
+      approvedFanItems,
+    );
     return NextResponse.json({ success: true, edits });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Failed to save";

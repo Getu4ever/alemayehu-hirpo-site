@@ -18,11 +18,9 @@ export const metadata = createPageMetadata({
 async function ApprovedFanGallery() {
   // Blob list is request-time; avoid prerender Date.now() from the SDK.
   await connection();
-  const [fanItems, fullGallery] = await Promise.all([
-    readApprovedFanGallery(),
-    getFullGalleryItems(),
-  ]);
-  return <GalleryGrid fanItems={fanItems} officialItems={fullGallery} />;
+  const fanItems = await readApprovedFanGallery();
+  const fullGallery = await getFullGalleryItems(fanItems);
+  return <GalleryGrid officialItems={fullGallery} />;
 }
 
 export default function GalleryPage() {

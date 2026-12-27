@@ -45,9 +45,12 @@ export async function getStoredGalleryEdits(): Promise<Record<string, GalleryEdi
   }
 }
 
-export async function saveGalleryEdits(edits: Record<string, GalleryEdit>) {
+export async function saveGalleryEdits(
+  edits: Record<string, GalleryEdit>,
+  additionalItems: GalleryItem[] = [],
+) {
   const safeEdits: Record<string, GalleryEdit> = {};
-  for (const item of staticGalleryItems) {
+  for (const item of [...staticGalleryItems, ...additionalItems]) {
     const edit = edits[item.id];
     if (!edit || !VALID_CATEGORIES.has(edit.category)) continue;
     safeEdits[item.id] = {
@@ -92,7 +95,9 @@ export async function saveGalleryEdits(edits: Record<string, GalleryEdit>) {
   return safeEdits;
 }
 
-export async function getFullGalleryItems(): Promise<GalleryItem[]> {
+export async function getFullGalleryItems(
+  additionalItems: GalleryItem[] = [],
+): Promise<GalleryItem[]> {
   let edits: Record<string, GalleryEdit> = {};
   try {
     edits = await getStoredGalleryEdits();
@@ -102,7 +107,7 @@ export async function getFullGalleryItems(): Promise<GalleryItem[]> {
     console.error("Could not load gallery edits; using the bundled gallery data:", error);
   }
 
-  return staticGalleryItems.map((item) => {
+  return [...additionalItems, ...staticGalleryItems].map((item) => {
     const edit = edits[item.id];
     if (edit) {
       return {

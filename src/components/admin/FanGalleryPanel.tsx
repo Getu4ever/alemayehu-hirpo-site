@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { galleryCategories, type GalleryItem } from "@/data/gallery";
+import type { GalleryEdit } from "@/lib/gallery-store";
 import type { FanSubmission } from "@/lib/fan-gallery";
 
 type Tab = "all" | "pending" | "approved" | "rejected";
@@ -16,33 +18,66 @@ export function FanGalleryPanel({ secret }: { secret: string }) {
   });
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [galleryEdits, setGalleryEdits] = useState<Record<string, GalleryEdit>>({});
+  const [savingGalleryId, setSavingGalleryId] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<{ id: string; text: string } | null>(null);
 
   const load = useCallback(
-    async (nextTab: Tab = tab) => {
-      setError(null);
+    async (nextTab: Tab) => {
       const query =
         nextTab === "all" ? "status=all" : `status=${encodeURIComponent(nextTab)}`;
-      const res = await fetch(
-        `/api/gallery/admin?${query}&secret=${encodeURIComponent(secret)}`,
-        { headers: { "x-admin-secret": secret } },
-      );
+      const [res, editsRes] = await Promise.all([
+        fetch(
+          `/api/gallery/admin?${query}&secret=${encodeURIComponent(secret)}`,
+          { headers: { "x-admin-secret": secret } },
+        ),
+        fetch("/api/gallery/manage"),
+      ]);
       const data = (await res.json()) as {
         items?: FanSubmission[];
         counts?: typeof counts;
         error?: string;
       };
+      const editsData = (await editsRes.json()) as {
+        edits?: Record<string, GalleryEdit>;
+        error?: string;
+      };
       if (!res.ok) {
-        setError(data.error || "Unable to load submissions.");
-        return;
+        throw new Error(data.error || "Unable to load submissions.");
       }
-      setItems(data.items ?? []);
-      if (data.counts) setCounts(data.counts);
+      if (!editsRes.ok) {
+        throw new Error(editsData.error || "Unable to load saved gallery details.");
+      }
+      return {
+        items: data.items ?? [],
+        counts: data.counts,
+        edits: editsData.edits ?? {},
+      };
     },
-    [secret, tab],
+    [secret],
   );
 
   useEffect(() => {
-    void load(tab);
+    let active = true;
+    void load(tab)
+      .then((data) => {
+        if (!active) return;
+        setItems(data.items);
+        if (data.counts) setCounts(data.counts);
+        setGalleryEdits(data.edits);
+        setError(null);
+      })
+      .catch((loadError: unknown) => {
+        if (!active) return;
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Unable to load submissions.",
+        );
+      });
+    return () => {
+      active = false;
+    };
   }, [load, tab]);
 
   async function moderate(id: string, action: "approve" | "reject" | "delete") {
@@ -69,9 +104,58 @@ export function FanGalleryPanel({ secret }: { secret: string }) {
         setError(data.error || "Action failed.");
         return;
       }
-      await load(tab);
+      const refreshed = await load(tab);
+      setItems(refreshed.items);
+      if (refreshed.counts) setCounts(refreshed.counts);
+      setGalleryEdits(refreshed.edits);
     } finally {
       setBusyId(null);
+    }
+  }
+
+  function updateGalleryEdit(id: string, update: Partial<GalleryEdit>) {
+    setGalleryEdits((previous) => ({
+      ...previous,
+      [id]: {
+        ...(previous[id] ?? { category: "fans" }),
+        ...update,
+      },
+    }));
+  }
+
+  async function saveGalleryEdit(submission: FanSubmission) {
+    const galleryId = `fan-${submission.id}`;
+    const edit = galleryEdits[galleryId] ?? { category: "fans" };
+    setSavingGalleryId(galleryId);
+    setError(null);
+    setSaveNotice(null);
+    try {
+      const res = await fetch("/api/gallery/manage", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-secret": secret,
+        },
+        body: JSON.stringify({ edits: { [galleryId]: edit } }),
+      });
+      const data = (await res.json()) as {
+        edits?: Record<string, GalleryEdit>;
+        error?: string;
+      };
+      if (!res.ok) {
+        setError(data.error || "Unable to save gallery details.");
+        return;
+      }
+      if (data.edits) setGalleryEdits(data.edits);
+      setSaveNotice({ id: galleryId, text: "Public gallery details saved." });
+    } catch (saveError: unknown) {
+      setError(
+        saveError instanceof Error
+          ? saveError.message
+          : "Unable to save gallery details.",
+      );
+    } finally {
+      setSavingGalleryId(null);
     }
   }
 
@@ -87,7 +171,8 @@ export function FanGalleryPanel({ secret }: { secret: string }) {
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-muted">
             All fan uploads appear here. Approve to publish, reject spam, or
-            permanently delete any submission.
+            permanently delete any submission. Approved photos can be
+            categorized and given public titles and descriptions here.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -180,6 +265,83 @@ export function FanGalleryPanel({ secret }: { secret: string }) {
                     Delete permanently
                   </button>
                 </div>
+
+                {item.status === "approved" ? (() => {
+                  const galleryId = `fan-${item.id}`;
+                  const edit = galleryEdits[galleryId] ?? { category: "fans" };
+                  return (
+                    <div className="mt-5 border border-border bg-charcoal/70 p-4">
+                      <p className="mb-4 text-xs uppercase tracking-[0.16em] text-brass">
+                        Public gallery details
+                      </p>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <label className="block">
+                          <span className="mb-1 block text-xs uppercase tracking-wider text-ivory/80">
+                            Category
+                          </span>
+                          <select
+                            value={edit.category}
+                            onChange={(event) =>
+                              updateGalleryEdit(galleryId, {
+                                category: event.target.value as GalleryItem["category"],
+                              })
+                            }
+                            className="w-full bg-surface border border-border px-3 py-2 text-xs text-ivory focus:outline-gold"
+                          >
+                            {galleryCategories
+                              .filter((category) => category.id !== "all")
+                              .map((category) => (
+                                <option key={category.id} value={category.id}>
+                                  {category.label.en}
+                                </option>
+                              ))}
+                          </select>
+                        </label>
+                        <label className="block">
+                          <span className="mb-1 block text-xs uppercase tracking-wider text-ivory/80">
+                            Title (English)
+                          </span>
+                          <input
+                            type="text"
+                            value={edit.titleEn ?? ""}
+                            onChange={(event) =>
+                              updateGalleryEdit(galleryId, { titleEn: event.target.value })
+                            }
+                            placeholder="Photo title"
+                            className="w-full bg-surface border border-border px-3 py-2 text-xs text-ivory focus:outline-gold"
+                          />
+                        </label>
+                        <label className="block sm:col-span-2">
+                          <span className="mb-1 block text-xs uppercase tracking-wider text-ivory/80">
+                            Description (English)
+                          </span>
+                          <textarea
+                            rows={2}
+                            value={edit.descEn ?? ""}
+                            onChange={(event) =>
+                              updateGalleryEdit(galleryId, { descEn: event.target.value })
+                            }
+                            placeholder="Short description"
+                            className="w-full resize-none bg-surface border border-border px-3 py-2 text-xs text-ivory focus:outline-gold"
+                          />
+                        </label>
+                      </div>
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          disabled={savingGalleryId === galleryId}
+                          onClick={() => void saveGalleryEdit(item)}
+                          className="min-h-10 bg-gold px-4 text-xs uppercase tracking-[0.16em] font-medium text-charcoal hover:bg-gold-soft disabled:opacity-60"
+                        >
+                          {savingGalleryId === galleryId ? "Saving…" : "Save gallery details"}
+                        </button>
+                        {saveNotice?.id === galleryId ? (
+                          <span className="text-sm text-ethio-yellow">{saveNotice.text}</span>
+                        ) : null}
+                      </div>
+                    </div>
+                  );
+                })() : null}
               </div>
             </li>
           ))}
