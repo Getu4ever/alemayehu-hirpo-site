@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Playfair_Display, Inter, Noto_Sans_Ethiopic } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { artist } from "@/data/artist";
@@ -69,6 +70,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} ${ethiopic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+        <Script id="google-tag-setup" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+window.gtag = function gtag(){window.dataLayer.push(arguments);};
+window.gtag('js', new Date());`}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N645VLRH"
+          strategy="afterInteractive"
+        />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
