@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { Playfair_Display, Inter, Noto_Sans_Ethiopic } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { artist } from "@/data/artist";
@@ -80,6 +81,7 @@ window.gtag('js', new Date());`}
           strategy="afterInteractive"
         />
         <SiteShell>{children}</SiteShell>
+        <Analytics />
       </body>
     </html>
   );

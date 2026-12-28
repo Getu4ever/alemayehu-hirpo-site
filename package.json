@@ -10,6 +10,7 @@
     "generate:merch-prints": "node scripts/generate-merch-prints.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.8.2",
     "clsx": "^2.1.1",
     "lucide-react": "^1.61.0",
