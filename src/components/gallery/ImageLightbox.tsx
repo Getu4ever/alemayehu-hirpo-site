@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { useEffect } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import type { GalleryItem } from "@/data/gallery";
+import { galleryFallbackDescriptions, type GalleryItem } from "@/data/gallery";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 export function ImageLightbox({
@@ -39,17 +40,19 @@ export function ImageLightbox({
     };
   }, [index, items.length, onChange, onClose]);
 
-  if (!item) return null;
+  if (!item || typeof document === "undefined") return null;
 
-  const title = item.title ? bilingual(item.title) : "";
-  const description = item.description ? bilingual(item.description) : "";
+  const title = item.title ? bilingual(item.title).trim() : "";
+  const description = item.description ? bilingual(item.description).trim() : "";
+  const visibleTitle = title || bilingual(item.alt);
+  const visibleDescription = description || bilingual(galleryFallbackDescriptions[item.category]);
 
-  return (
+  return createPortal((
     <div
       className="fixed inset-0 z-[100] bg-charcoal/95 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
       role="dialog"
       aria-modal="true"
-      aria-label={bilingual(item.alt)}
+      aria-label={`${visibleTitle}. ${visibleDescription}`}
       onClick={onClose}
     >
       <button
@@ -63,7 +66,7 @@ export function ImageLightbox({
 
       <button
         type="button"
-        className="absolute left-2 md:left-6 min-h-11 min-w-11 inline-flex items-center justify-center text-ivory hover:text-gold"
+        className="absolute left-2 top-1/2 z-10 min-h-11 min-w-11 -translate-y-1/2 inline-flex items-center justify-center text-ivory hover:text-gold md:left-6"
         onClick={(e) => {
           e.stopPropagation();
           onChange((index - 1 + items.length) % items.length);
@@ -74,22 +77,32 @@ export function ImageLightbox({
       </button>
 
       <div
-        className="relative max-w-5xl w-full max-h-[85vh] aspect-[4/5] sm:aspect-auto sm:h-[80vh]"
+        className="relative flex h-[82vh] max-h-[900px] w-full max-w-5xl flex-col overflow-hidden bg-black/40"
         onClick={(e) => e.stopPropagation()}
       >
-        <Image
-          src={item.src}
-          alt={bilingual(item.alt)}
-          fill
-          sizes="90vw"
-          className="object-contain"
-          priority
-        />
+        <div className="relative min-h-0 flex-1">
+          <Image
+            src={item.src}
+            alt={bilingual(item.alt)}
+            fill
+            sizes="90vw"
+            unoptimized
+            className="object-contain"
+            priority
+          />
+        </div>
+        <div className="shrink-0 border-t border-gold/25 bg-charcoal/95 px-5 py-4 text-center sm:px-8">
+          <h2 className="font-display text-lg text-ivory sm:text-xl">{visibleTitle}</h2>
+          <p className="mx-auto mt-1 max-w-2xl text-sm leading-relaxed text-ivory/80">
+            {visibleDescription}
+          </p>
+          <p className="mt-2 text-xs text-muted">{index + 1} / {items.length}</p>
+        </div>
       </div>
 
       <button
         type="button"
-        className="absolute right-2 md:right-6 min-h-11 min-w-11 inline-flex items-center justify-center text-ivory hover:text-gold"
+        className="absolute right-2 top-1/2 z-10 min-h-11 min-w-11 -translate-y-1/2 inline-flex items-center justify-center text-ivory hover:text-gold md:right-6"
         onClick={(e) => {
           e.stopPropagation();
           onChange((index + 1) % items.length);
@@ -99,17 +112,6 @@ export function ImageLightbox({
         <ChevronRight size={28} />
       </button>
 
-      <div className="absolute bottom-4 left-0 right-0 px-14 text-center">
-        {title ? (
-          <p className="font-display text-lg text-ivory">{title}</p>
-        ) : null}
-        {description ? (
-          <p className="mx-auto mt-1 max-w-2xl text-sm text-ivory/80">{description}</p>
-        ) : null}
-        <p className="mt-2 text-xs text-muted">
-          {bilingual(item.alt)} · {index + 1} / {items.length}
-        </p>
-      </div>
     </div>
-  );
+  ), document.body);
 }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { galleryItems, galleryCategories, type GalleryItem } from "@/data/gallery";
 
 export function GalleryPanel({ secret }: { secret: string }) {
+  const [items, setItems] = useState<GalleryItem[]>(galleryItems);
   const [edits, setEdits] = useState<Record<string, { category: GalleryItem["category"]; titleEn?: string; titleAm?: string; descEn?: string; descAm?: string }>>({});
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -19,6 +20,7 @@ export function GalleryPanel({ secret }: { secret: string }) {
       })
       .then((data) => {
         if (data.edits) setEdits(data.edits);
+        if (Array.isArray(data.items)) setItems(data.items);
       })
       .catch((err: unknown) =>
         setMessage(err instanceof Error ? err.message : "Could not load saved gallery changes."),
@@ -86,7 +88,7 @@ export function GalleryPanel({ secret }: { secret: string }) {
       )}
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {galleryItems.map((item) => {
+        {items.map((item) => {
           const current = edits[item.id] || {};
           const category = current.category || item.category;
           return (

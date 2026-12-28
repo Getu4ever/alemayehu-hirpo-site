@@ -12,9 +12,15 @@ for (const item of ["portrait", "concert", "studio", "promo", "club-nights", "be
 }
 
 function blobConfigured() {
-  return Boolean(
-    process.env.BLOB_READ_WRITE_TOKEN?.trim() ||
-      process.env.BLOB_STORE_ID?.trim(),
+  const hasBlobCredentials = Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN?.trim() || process.env.BLOB_STORE_ID?.trim(),
+  );
+
+  // Keep plain local development independent from a remote store. Vercel
+  // deployments set VERCEL=1; local Blob access can be opted into explicitly.
+  return (
+    hasBlobCredentials &&
+    (process.env.VERCEL === "1" || process.env.GALLERY_STORE_MODE === "remote")
   );
 }
 
@@ -62,7 +68,7 @@ export async function saveGalleryEdits(
     };
   }
 
-  // Blob is authoritative on Vercel and on local installs with a linked store.
+  // Blob is authoritative on Vercel and when local remote mode is enabled.
   // Do not report success when a configured remote write fails.
   if (blobConfigured()) {
     await put(GALLERY_STORE_PATH, JSON.stringify(safeEdits, null, 2), {

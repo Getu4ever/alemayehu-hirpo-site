@@ -20,8 +20,413 @@ export type GalleryItem = {
   description?: { en: string; am: string };
 };
 
+export const galleryFallbackDescriptions: Record<
+  GalleryItem["category"],
+  { en: string; am: string }
+> = {
+  portrait: {
+    en: "A personal portrait of Alemayehu Hirpo.",
+    am: "የአለማየሁ ሂርጶ የግል ምስል።",
+  },
+  concert: {
+    en: "A moment from a live performance.",
+    am: "ከቀጥታ ትርኢት የተወሰደ ትውስታ።",
+  },
+  studio: {
+    en: "A moment from the studio.",
+    am: "ከስቱዲዮ የተወሰደ ትውስታ።",
+  },
+  promo: {
+    en: "Official promotional photography.",
+    am: "ይፋዊ የማስተዋወቂያ ፎቶ።",
+  },
+  "club-nights": {
+    en: "A moment from a live event.",
+    am: "ከቀጥታ ዝግጅት የተወሰደ ትውስታ።",
+  },
+  "behind-the-scenes": {
+    en: "A behind-the-scenes moment.",
+    am: "ከመድረክ ጀርባ የተወሰደ ትውስታ።",
+  },
+  archival: {
+    en: "An archival photograph from Alemayehu Hirpo’s collection.",
+    am: "ከአለማየሁ ሂርጶ የግል የፎቶ ስብስብ የቆየ ፎቶ ነው።",
+  },
+  fans: {
+    en: "A photo shared by a fan.",
+    am: "በደጋፊ የተጋራ ፎቶ።",
+  },
+  "with-fans": {
+    en: "A moment shared with fans.",
+    am: "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  },
+  "with-artists": {
+    en: "A moment shared with fellow artists.",
+    am: "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  },
+};
+
+const caption = (titleEn: string, titleAm: string, descriptionEn: string, descriptionAm: string) => ({
+  title: { en: titleEn, am: titleAm },
+  description: { en: descriptionEn, am: descriptionAm },
+});
+
+const galleryCaptionOverrides: Record<
+  string,
+  { title: { en: string; am: string }; description: { en: string; am: string } }
+> = {
+  "new-1": caption(
+    "Saturday Night Live",
+    "የቅዳሜ ምሽት ቀጥታ ዝግጅት",
+    "A poster for a Saturday night live music event featuring Alemayehu Hirpo and fellow performers.",
+    "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የቅዳሜ ምሽት የቀጥታ ሙዚቃ ፖስተር።",
+  ),
+  "new-2": caption(
+    "Sunday Live Band",
+    "የእሁድ የቀጥታ ባንድ",
+    "A poster for a Sunday live band event featuring Alemayehu Hirpo and fellow performers.",
+    "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የእሁድ የቀጥታ ባንድ ፖስተር።",
+  ),
+  "new-3": caption(
+    "Ceremonial Dress Uniform",
+    "የሥነ ሥርዓት የደንብ ልብስ",
+    "A portrait highlighting an ornate uniform with gold embroidery and medals.",
+    "ወርቃማ ጥልፍና ሜዳሊያዎች ያሉትን ውብ የደንብ ልብስ የሚያሳይ ምስል።",
+  ),
+  "new-4": caption(
+    "Monday Live Performance",
+    "የሰኞ የቀጥታ ትርኢት",
+    "A Monday live music poster featuring Alemayehu Hirpo and fellow performers.",
+    "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የሰኞ የቀጥታ ሙዚቃ ፖስተር።",
+  ),
+  "new-5": caption(
+    "Saturday Night at Password Lounge",
+    "በፓስወርድ ላውንጅ የቅዳሜ ምሽት",
+    "A Saturday night event poster for Alemayehu Hirpo and the Password Lounge stage.",
+    "አለማየሁ ሂርጶንና የፓስወርድ ላውንጅ መድረክን የያዘ የቅዳሜ ምሽት ዝግጅት ፖስተር።",
+  ),
+  "new-6": caption(
+    "Monday Live with Alemayehu Hirpo",
+    "ከአለማየሁ ሂርጶ ጋር የሰኞ ቀጥታ ዝግጅት",
+    "A poster promoting a Monday live performance with Alemayehu Hirpo and guest artists.",
+    "አለማየሁ ሂርጶንና እንግዳ አርቲስቶችን የያዘ የሰኞ የቀጥታ ትርኢት ማስታወቂያ።",
+  ),
+  "new-7": caption(
+    "Saturday Night Live with Alemayehu Hirpo",
+    "ከአለማየሁ ሂርጶ ጋር የቅዳሜ ምሽት ቀጥታ ዝግጅት",
+    "A Saturday night performance poster featuring Alemayehu Hirpo and fellow musicians.",
+    "አለማየሁ ሂርጶንና አብረውት የሚጫወቱ ሙዚቀኞችን የያዘ የቅዳሜ ምሽት የትርኢት ፖስተር።",
+  ),
+  "new-8": caption(
+    "Tuesday Live Band",
+    "የማክሰኞ የቀጥታ ባንድ",
+    "An event poster announcing a Tuesday live band performance.",
+    "የማክሰኞ የቀጥታ ባንድ ትርኢትን የሚያስታውቅ ፖስተር።",
+  ),
+  "new-9": caption(
+    "Alemayehu Hirpo Live in Abu Dhabi",
+    "አለማየሁ ሂርጶ በአቡ ዳቢ በቀጥታ",
+    "A poster for Alemayehu Hirpo’s live performance at the Trup Hotel in Abu Dhabi.",
+    "በአቡ ዳቢ ትሩፕ ሆቴል ለሚካሄደው የአለማየሁ ሂርጶ የቀጥታ ትርኢት ፖስተር።",
+  ),
+  "new-10": caption(
+    "Sunday Live Band",
+    "የእሁድ የቀጥታ ባንድ",
+    "A poster for a Sunday live band performance featuring Alemayehu Hirpo and fellow artists.",
+    "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የእሁድ የቀጥታ ባንድ ፖስተር።",
+  ),
+  "new-12": caption(
+    "Monday Live Performance",
+    "የሰኞ የቀጥታ ትርኢት",
+    "A Monday night poster featuring Alemayehu Hirpo and guest performers.",
+    "አለማየሁ ሂርጶንና እንግዳ አርቲስቶችን የያዘ የሰኞ ምሽት ፖስተር።",
+  ),
+  "new-13": caption(
+    "Thursday Night Vibes",
+    "የሐሙስ ምሽት ድባብ",
+    "A Thursday night live performance poster featuring Alemayehu Hirpo.",
+    "አለማየሁ ሂርጶን የያዘ የሐሙስ ምሽት የቀጥታ ትርኢት ፖስተር።",
+  ),
+  "new-16": caption(
+    "Tuesday Live Band",
+    "የማክሰኞ የቀጥታ ባንድ",
+    "A poster announcing a Tuesday live band event with Alemayehu Hirpo and other performers.",
+    "አለማየሁ ሂርጶንና ሌሎች አርቲስቶችን የያዘ የማክሰኞ የቀጥታ ባንድ ዝግጅት ፖስተር።",
+  ),
+  "new-17": caption(
+    "Tuesday Night Live Performance",
+    "የማክሰኞ ምሽት የቀጥታ ትርኢት",
+    "A Tuesday night performance poster featuring Alemayehu Hirpo.",
+    "አለማየሁ ሂርጶን የያዘ የማክሰኞ ምሽት የትርኢት ፖስተር።",
+  ),
+  "new-18": caption(
+    "Saturday Night Live",
+    "የቅዳሜ ምሽት ቀጥታ ዝግጅት",
+    "A social post promoting Alemayehu Hirpo’s Saturday night live event.",
+    "የአለማየሁ ሂርጶን የቅዳሜ ምሽት ቀጥታ ዝግጅት የሚያስተዋውቅ ማህበራዊ ሚዲያ ልጥፍ።",
+  ),
+  "new-43": caption(
+    "Alemayehu Hirpo Live in Abu Dhabi",
+    "አለማየሁ ሂርጶ በአቡ ዳቢ በቀጥታ",
+    "A poster announcing Alemayehu Hirpo’s Sunday performance in Abu Dhabi.",
+    "የአለማየሁ ሂርጶን የእሁድ ትርኢት በአቡ ዳቢ የሚያስታውቅ ፖስተር።",
+  ),
+  "new-44": caption(
+    "Alemayehu Hirpo in Dubai — Coming Soon",
+    "አለማየሁ ሂርጶ በዱባይ — በቅርቡ",
+    "A promotional poster announcing an upcoming Alemayehu Hirpo event in Dubai.",
+    "በዱባይ የሚካሄደውን መጪ የአለማየሁ ሂርጶ ዝግጅት የሚያስታውቅ ፖስተር።",
+  ),
+  "new-46": caption(
+    "Alemayehu Hirpo Live in Abu Dhabi",
+    "አለማየሁ ሂርጶ በአቡ ዳቢ በቀጥታ",
+    "A poster for Alemayehu Hirpo’s live performance at the Trup Hotel in Abu Dhabi.",
+    "በአቡ ዳቢ ትሩፕ ሆቴል ለሚካሄደው የአለማየሁ ሂርጶ የቀጥታ ትርኢት ፖስተር።",
+  ),
+  "user-new-001": caption(
+    "The Good Concert",
+    "ዘ ጉድ ኮንሰርት",
+    "A concert poster featuring Alemayehu Hirpo and other artists.",
+    "አለማየሁ ሂርጶንና ሌሎች አርቲስቶችን የያዘ የኮንሰርት ፖስተር።",
+  ),
+  "user-new-002": caption(
+    "Alemayehu Hirpo Live with the Band",
+    "አለማየሁ ሂርጶ ከባንዱ ጋር በቀጥታ",
+    "Alemayehu Hirpo sings with the band during a live performance.",
+    "አለማየሁ ሂርጶ በቀጥታ ትርኢት ላይ ከባንዱ ጋር ሲዘምር።",
+  ),
+  "new-14": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-20": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-21": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-22": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-24": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-26": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-28": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-29": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-31": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-32": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-33": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-36": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-37": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-38": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-42": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "user-new-004": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-01": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-03": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-05": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-07": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-10": caption(
+    "Alemayehu Hirpo with fellow artists at a gathering",
+    "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "A moment shared with fellow artists.",
+    "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-11": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-13": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-20": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-22": caption(
+    "Alemayehu Hirpo with another artist",
+    "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "A moment shared with a fellow artist.",
+    "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።",
+  ),
+  "new-15": caption(
+    "Alemayehu Hirpo with a fan",
+    "አለማየሁ ሂርጶ ከደጋፊ ጋር",
+    "A moment shared with a fan.",
+    "ከአንድ ደጋፊ ጋር የተጋራ ትውስታ።",
+  ),
+  "new-19": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-23": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-30": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-34": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-35": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-39": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "new-41": caption(
+    "Alemayehu Hirpo with a fan",
+    "አለማየሁ ሂርጶ ከደጋፊ ጋር",
+    "A moment shared with a fan.",
+    "ከአንድ ደጋፊ ጋር የተጋራ ትውስታ።",
+  ),
+  "new-45": caption(
+    "Alemayehu Hirpo with a fan",
+    "አለማየሁ ሂርጶ ከደጋፊ ጋር",
+    "A moment shared with a fan.",
+    "ከአንድ ደጋፊ ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-14": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-16": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-23": caption(
+    "Alemayehu Hirpo with fans at a gathering",
+    "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "A moment shared with fans.",
+    "ከደጋፊዎች ጋር የተጋራ ትውስታ።",
+  ),
+  "alex-archive-21": caption(
+    "Live Performance with the Crowd",
+    "ከተመልካቾች ጋር የቀጥታ ትርኢት",
+    "A live performance with Alemayehu Hirpo among the audience and fellow performers.",
+    "አለማየሁ ሂርጶ ከተመልካቾችና አብረውት ከሚያቀኑ አርቲስቶች ጋር በቀጥታ ትርኢት ላይ።",
+  ),
+};
+
 /** Curated official set — fewer frames, stronger presence. */
-export const galleryItems: GalleryItem[] = [
+const baseGalleryItems: GalleryItem[] = [
   {
     id: "g01",
     src: "/images/artist/alemayehu01.jpeg",
@@ -546,11 +951,11 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "user-new-002",
-    src: "/images/gallery/new002.jpeg",
+    src: "/images/gallery/new002-portrait.jpeg",
     alt: { en: "Alemayehu Hirpo - Gallery Photo 2", am: "አለማየሁ ሂርጶ - ጋለሪ ፎቶ 2" },
     category: "club-nights",
-    width: 1200,
-    height: 1600,
+    width: 720,
+    height: 960,
   },
   {
     id: "user-new-003",
@@ -753,6 +1158,24 @@ export const galleryItems: GalleryItem[] = [
     height: 2430,
   },
 ];
+
+export const galleryItems: GalleryItem[] = baseGalleryItems.map((item) => {
+  const override = galleryCaptionOverrides[item.id];
+  const fallbackTitle = override?.title ?? item.alt;
+  const fallbackDescription = override?.description ?? galleryFallbackDescriptions[item.category];
+
+  return {
+    ...item,
+    title: {
+      en: item.title?.en.trim() || fallbackTitle.en,
+      am: item.title?.am.trim() || fallbackTitle.am,
+    },
+    description: {
+      en: item.description?.en.trim() || fallbackDescription.en,
+      am: item.description?.am.trim() || fallbackDescription.am,
+    },
+  };
+});
 
 export const galleryCategories = [
   { id: "all", label: { en: "All", am: "ሁሉም" } },

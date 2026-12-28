@@ -1,0 +1,456 @@
+{
+  "g01": {
+    "category": "studio"
+  },
+  "g02": {
+    "category": "studio"
+  },
+  "g03": {
+    "category": "studio"
+  },
+  "g05": {
+    "category": "studio"
+  },
+  "g08": {
+    "category": "studio"
+  },
+  "new-1": {
+    "category": "club-nights",
+    "titleEn": "Saturday Night Live",
+    "titleAm": "የቅዳሜ ምሽት ቀጥታ ዝግጅት",
+    "descEn": "A poster for a Saturday night live music event featuring Alemayehu Hirpo and fellow performers.",
+    "descAm": "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የቅዳሜ ምሽት የቀጥታ ሙዚቃ ፖስተር።"
+  },
+  "new-2": {
+    "category": "club-nights",
+    "titleEn": "Sunday Live Band",
+    "titleAm": "የእሁድ የቀጥታ ባንድ",
+    "descEn": "A poster for a Sunday live band event featuring Alemayehu Hirpo and fellow performers.",
+    "descAm": "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የእሁድ የቀጥታ ባንድ ፖስተር።"
+  },
+  "new-4": {
+    "category": "club-nights",
+    "titleEn": "Alemayehu Hirpo - Live Performance",
+    "titleAm": "የሰኞ የቀጥታ ትርኢት",
+    "descEn": "A Monday live music poster featuring Alemayehu Hirpo and fellow performers.",
+    "descAm": "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የሰኞ የቀጥታ ሙዚቃ ፖስተር።"
+  },
+  "new-5": {
+    "category": "club-nights",
+    "titleEn": "Saturday Night at Password Lounge",
+    "titleAm": "በፓስወርድ ላውንጅ የቅዳሜ ምሽት",
+    "descEn": "A Saturday night event poster for Alemayehu Hirpo and the Password Lounge stage.",
+    "descAm": "አለማየሁ ሂርጶንና የፓስወርድ ላውንጅ መድረክን የያዘ የቅዳሜ ምሽት ዝግጅት ፖስተር።"
+  },
+  "new-6": {
+    "category": "club-nights",
+    "titleEn": "Monday Live with Alemayehu Hirpo",
+    "titleAm": "ከአለማየሁ ሂርጶ ጋር የሰኞ ቀጥታ ዝግጅት",
+    "descEn": "A poster promoting a Monday live performance with Alemayehu Hirpo and guest artists.",
+    "descAm": "አለማየሁ ሂርጶንና እንግዳ አርቲስቶችን የያዘ የሰኞ የቀጥታ ትርኢት ማስታወቂያ።"
+  },
+  "new-7": {
+    "category": "club-nights",
+    "titleEn": "Saturday Night Live with Alemayehu Hirpo",
+    "titleAm": "ከአለማየሁ ሂርጶ ጋር የቅዳሜ ምሽት ቀጥታ ዝግጅት",
+    "descEn": "A Saturday night performance poster featuring Alemayehu Hirpo and fellow musicians.",
+    "descAm": "አለማየሁ ሂርጶንና አብረውት የሚጫወቱ ሙዚቀኞችን የያዘ የቅዳሜ ምሽት የትርኢት ፖስተር።"
+  },
+  "new-8": {
+    "category": "club-nights",
+    "titleEn": "Tuesday Live Band",
+    "titleAm": "የማክሰኞ የቀጥታ ባንድ",
+    "descEn": "An event poster announcing a Tuesday live band performance.",
+    "descAm": "የማክሰኞ የቀጥታ ባንድ ትርኢትን የሚያስታውቅ ፖስተር።"
+  },
+  "new-9": {
+    "category": "club-nights",
+    "titleEn": "Alemayehu Hirpo Live in Abu Dhabi",
+    "titleAm": "አለማየሁ ሂርጶ በአቡ ዳቢ በቀጥታ",
+    "descEn": "A poster for Alemayehu Hirpo’s live performance at the Trup Hotel in Abu Dhabi.",
+    "descAm": "በአቡ ዳቢ ትሩፕ ሆቴል ለሚካሄደው የአለማየሁ ሂርጶ የቀጥታ ትርኢት ፖስተር።"
+  },
+  "new-10": {
+    "category": "club-nights",
+    "titleEn": "Sunday Live Band",
+    "titleAm": "የእሁድ የቀጥታ ባንድ",
+    "descEn": "A poster for a Sunday live band performance featuring Alemayehu Hirpo and fellow artists.",
+    "descAm": "አለማየሁ ሂርጶንና አብረውት የሚያቀኑ አርቲስቶችን የያዘ የእሁድ የቀጥታ ባንድ ፖስተር።"
+  },
+  "new-11": {
+    "category": "portrait",
+    "titleEn": "Alemayehu Hirpo - Album Cover",
+    "descEn": "Alemayehu Hirpo - Album cover of Hodiye album (Ai generated cover image)"
+  },
+  "new-12": {
+    "category": "club-nights",
+    "titleEn": "Monday Live Performance",
+    "titleAm": "የሰኞ የቀጥታ ትርኢት",
+    "descEn": "A Monday night poster featuring Alemayehu Hirpo and guest performers.",
+    "descAm": "አለማየሁ ሂርጶንና እንግዳ አርቲስቶችን የያዘ የሰኞ ምሽት ፖስተር።"
+  },
+  "new-13": {
+    "category": "club-nights",
+    "titleEn": "Thursday Night Vibes",
+    "titleAm": "የሐሙስ ምሽት ድባብ",
+    "descEn": "A Thursday night live performance poster featuring Alemayehu Hirpo.",
+    "descAm": "አለማየሁ ሂርጶን የያዘ የሐሙስ ምሽት የቀጥታ ትርኢት ፖስተር።"
+  },
+  "new-14": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-15": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with a fan in Arba Minch",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊ ጋር",
+    "descEn": "A moment shared with a fan in Arba Minch",
+    "descAm": "ከአንድ ደጋፊ ጋር የተጋራ ትውስታ።"
+  },
+  "new-16": {
+    "category": "club-nights",
+    "titleEn": "Tuesday Live Band",
+    "titleAm": "የማክሰኞ የቀጥታ ባንድ",
+    "descEn": "A poster announcing a Tuesday live band event with Alemayehu Hirpo and other performers.",
+    "descAm": "አለማየሁ ሂርጶንና ሌሎች አርቲስቶችን የያዘ የማክሰኞ የቀጥታ ባንድ ዝግጅት ፖስተር።"
+  },
+  "new-17": {
+    "category": "club-nights",
+    "titleEn": "Tuesday Night Live Performance",
+    "titleAm": "የማክሰኞ ምሽት የቀጥታ ትርኢት",
+    "descEn": "A Tuesday night performance poster featuring Alemayehu Hirpo.",
+    "descAm": "አለማየሁ ሂርጶን የያዘ የማክሰኞ ምሽት የትርኢት ፖስተር።"
+  },
+  "new-18": {
+    "category": "club-nights",
+    "titleEn": "Saturday Night Live",
+    "titleAm": "የቅዳሜ ምሽት ቀጥታ ዝግጅት",
+    "descEn": "A social post promoting Alemayehu Hirpo’s Saturday night live event.",
+    "descAm": "የአለማየሁ ሂርጶን የቅዳሜ ምሽት ቀጥታ ዝግጅት የሚያስተዋውቅ ማህበራዊ ሚዲያ ልጥፍ።"
+  },
+  "new-19": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "new-20": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-21": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-22": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-23": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "new-24": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-25": {
+    "category": "portrait",
+    "titleEn": "Alemayehu Hirpo - In Norway"
+  },
+  "new-26": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-27": {
+    "category": "studio",
+    "titleEn": "Alemayehu Hirpo - At EBS",
+    "descEn": "Alemayehu Hirpo interview at EBS"
+  },
+  "new-28": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-29": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-30": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "new-31": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-32": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-33": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-34": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "new-35": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "new-36": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-37": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-38": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "new-39": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "new-40": {
+    "category": "portrait",
+    "titleEn": "Alemayehu Hirpo - At Young Age",
+    "descEn": "A lovely portrait of Alemayehu Hirpo when he was very young"
+  },
+  "new-41": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊ ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአንድ ደጋፊ ጋር የተጋራ ትውስታ።"
+  },
+  "new-42": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "new-43": {
+    "category": "club-nights",
+    "titleEn": "Alemayehu Hirpo Live in Abu Dhabi",
+    "titleAm": "አለማየሁ ሂርጶ በአቡ ዳቢ በቀጥታ",
+    "descEn": "A poster announcing Alemayehu Hirpo’s Sunday performance in Abu Dhabi.",
+    "descAm": "የአለማየሁ ሂርጶን የእሁድ ትርኢት በአቡ ዳቢ የሚያስታውቅ ፖስተር።"
+  },
+  "new-44": {
+    "category": "club-nights",
+    "titleEn": "Alemayehu Hirpo in Dubai — Coming Soon",
+    "titleAm": "አለማየሁ ሂርጶ በዱባይ — በቅርቡ",
+    "descEn": "A promotional poster announcing an upcoming Alemayehu Hirpo event in Dubai.",
+    "descAm": "በዱባይ የሚካሄደውን መጪ የአለማየሁ ሂርጶ ዝግጅት የሚያስታውቅ ፖስተር።"
+  },
+  "new-45": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with a fan",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊ ጋር",
+    "descEn": "A moment shared with a fan.",
+    "descAm": "ከአንድ ደጋፊ ጋር የተጋራ ትውስታ።"
+  },
+  "new-46": {
+    "category": "club-nights",
+    "titleEn": "Alemayehu Hirpo Live in Abu Dhabi",
+    "titleAm": "አለማየሁ ሂርጶ በአቡ ዳቢ በቀጥታ",
+    "descEn": "A poster for Alemayehu Hirpo’s live performance at the Trup Hotel in Abu Dhabi.",
+    "descAm": "በአቡ ዳቢ ትሩፕ ሆቴል ለሚካሄደው የአለማየሁ ሂርጶ የቀጥታ ትርኢት ፖስተር።"
+  },
+  "user-new-001": {
+    "category": "club-nights",
+    "titleEn": "The Good Concert",
+    "titleAm": "ዘ ጉድ ኮንሰርት",
+    "descEn": "A concert poster featuring Alemayehu Hirpo and other artists.",
+    "descAm": "አለማየሁ ሂርጶንና ሌሎች አርቲስቶችን የያዘ የኮንሰርት ፖስተር።"
+  },
+  "user-new-003": {
+    "category": "portrait",
+    "titleEn": "Alemayehu Hirpo - Off Stage",
+    "descEn": "A moment after a night performance"
+  },
+  "user-new-004": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-01": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-03": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-04": {
+    "category": "portrait",
+    "titleEn": "Alemayehu Hirpo - Chilling Out",
+    "descEn": "A moment Alemayehu Hirpo in a formal suit having quality time"
+  },
+  "alex-archive-05": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-07": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-08": {
+    "category": "club-nights",
+    "descEn": "A moment from a live event at a copyright strike"
+  },
+  "alex-archive-09": {
+    "category": "portrait",
+    "descEn": "A personal portrait of Alemayehu Hirpo in front of Martin Martin Luther King Jr's portrait"
+  },
+  "alex-archive-10": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with fellow artists at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fellow artists.",
+    "descAm": "ከአብሮ አርቲስቶች ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-11": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-13": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-14": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-15": {
+    "category": "portrait",
+    "titleEn": "Visiting London in 2002",
+    "descEn": "Alemayehu Hirpo with friends and fellow artists visiting central London in 2002 - first time in London, UK"
+  },
+  "alex-archive-16": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo with fans at a gathering",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans.",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-19": {
+    "category": "portrait",
+    "titleEn": "Alemayehu Hirpo in Egypt",
+    "descEn": "Alemayehu Hirpo riding a horse near the pyramids"
+  },
+  "alex-archive-20": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-21": {
+    "category": "club-nights",
+    "titleEn": "A Copyright strike",
+    "titleAm": "ከተመልካቾች ጋር የቀጥታ ትርኢት",
+    "descEn": "A copyright strike in Addis Ababa - Alemayehu Hirpo among the audience and fellow performers.",
+    "descAm": "አለማየሁ ሂርጶ ከተመልካቾችና አብረውት ከሚያቀኑ አርቲስቶች ጋር በቀጥታ ትርኢት ላይ።"
+  },
+  "alex-archive-22": {
+    "category": "with-artists",
+    "titleEn": "Alemayehu Hirpo with another artist",
+    "titleAm": "አለማየሁ ሂርጶ ከአርቲስት ጋር",
+    "descEn": "A moment shared with a fellow artist.",
+    "descAm": "ከአብሮ አርቲስት ጋር የተጋራ ትውስታ።"
+  },
+  "alex-archive-23": {
+    "category": "with-fans",
+    "titleEn": "Alemayehu Hirpo in Hollywood",
+    "titleAm": "አለማየሁ ሂርጶ ከደጋፊዎች ጋር በግብዣ ላይ",
+    "descEn": "A moment shared with fans in Hollywood",
+    "descAm": "ከደጋፊዎች ጋር የተጋራ ትውስታ።"
+  }
+}

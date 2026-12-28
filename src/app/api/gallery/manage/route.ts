@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
 import {
   getStoredGalleryEdits,
+  getFullGalleryItems,
   saveGalleryEdits,
   type GalleryEdit,
 } from "@/lib/gallery-store";
-import { readApprovedFanGalleryForAdmin } from "@/lib/fan-gallery";
+import {
+  readApprovedFanGallery,
+  readApprovedFanGalleryForAdmin,
+} from "@/lib/fan-gallery";
 
 export async function GET() {
   try {
     const edits = await getStoredGalleryEdits();
-    return NextResponse.json({ edits });
+    const approvedFanItems = await readApprovedFanGallery();
+    const items = await getFullGalleryItems(approvedFanItems);
+    return NextResponse.json({ edits, items });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Could not load gallery changes.";
     return NextResponse.json({ error: message }, { status: 500 });

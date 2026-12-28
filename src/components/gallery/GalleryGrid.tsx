@@ -59,29 +59,34 @@ export function GalleryGrid({
       </div>
 
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-        {filtered.map((item: GalleryItem, index) => (
-          <button
-            key={item.id}
-            type="button"
-            className="relative block w-full break-inside-avoid overflow-hidden group border border-transparent hover:border-gold/30 focus-visible:outline-gold"
-            onClick={() => setActiveIndex(index)}
-            aria-label={bilingual(item.alt)}
-          >
-            <Image
-              src={item.src}
-              alt={bilingual(item.alt)}
-              width={item.width}
-              height={item.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-            {item.category === "fans" ? (
-              <span className="absolute left-2 top-2 bg-black/65 px-2 py-1 text-[0.6rem] uppercase tracking-[0.16em] text-brass">
-                Fan
-              </span>
-            ) : null}
-          </button>
-        ))}
+        {filtered.map((item: GalleryItem, index) => {
+          const title = item.title ? bilingual(item.title).trim() : bilingual(item.alt);
+          const description = item.description ? bilingual(item.description).trim() : "";
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className="relative block w-full break-inside-avoid overflow-hidden group border border-transparent hover:border-gold/30 focus-visible:outline-gold"
+              onClick={() => setActiveIndex(index)}
+              aria-label={description ? `${title}. ${description}` : title}
+            >
+              <Image
+                src={item.src}
+                alt={bilingual(item.alt)}
+                width={item.width}
+                height={item.height}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+              {item.category === "fans" ? (
+                <span className="absolute left-2 top-2 bg-black/65 px-2 py-1 text-[0.6rem] uppercase tracking-[0.16em] text-brass">
+                  Fan
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
 
       {activeIndex !== null ? (
