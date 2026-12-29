@@ -1,3 +1,5 @@
+import { verifyTurnstileToken } from "@/lib/turnstile";
+
 const inbox = "info@alemayehuhirpo.com";
 
 type ContactSubmission = {
@@ -5,6 +7,7 @@ type ContactSubmission = {
   email?: unknown;
   inquiryType?: unknown;
   message?: unknown;
+  turnstileToken?: unknown;
 };
 
 function safeText(value: unknown, maxLength: number) {
@@ -28,6 +31,14 @@ export async function POST(request: Request) {
   }
   if ((message.match(/https?:\/\//gi) ?? []).length > 3) {
     return Response.json({ error: "Please remove the extra links from your message." }, { status: 400 });
+  }
+
+  const turnstile = await verifyTurnstileToken(payload.turnstileToken, request);
+  if (turnstile === "unconfigured") {
+    return Response.json({ error: "Secure form verification is not configured." }, { status: 503 });
+  }
+  if (turnstile !== "valid") {
+    return Response.json({ error: "Please complete the security check and try again." }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
