@@ -8,7 +8,7 @@ type TurnstileOptions = {
   theme: "auto";
   callback: (token: string) => void;
   "expired-callback": () => void;
-  "error-callback": () => void;
+  "error-callback": (errorCode: string | number) => boolean;
 };
 
 type TurnstileApi = {
@@ -32,7 +32,7 @@ export function TurnstileField({
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const container = useRef<HTMLDivElement>(null);
   const [scriptReady, setScriptReady] = useState(false);
-  const [scriptFailed, setScriptFailed] = useState(false);
+  const [scriptError, setScriptError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!siteKey || !scriptReady || !container.current || !window.turnstile) return;
@@ -44,9 +44,13 @@ export function TurnstileField({
       theme: "auto",
       callback: onToken,
       "expired-callback": () => onToken(""),
-      "error-callback": () => {
+      "error-callback": (errorCode) => {
         onToken("");
-        setScriptFailed(true);
+        setScriptError(`widget:${errorCode}`);
+        if (process.env.NODE_ENV === "development") {
+          console.warn("Cloudflare Turnstile widget error:", errorCode);
+        }
+        return true;
       },
     });
 
@@ -74,12 +78,16 @@ export function TurnstileField({
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
         onReady={() => setScriptReady(true)}
-        onError={() => setScriptFailed(true)}
+        onError={() => setScriptError("script")}
       />
       <div ref={container} aria-label="Spam protection verification" />
-      {scriptFailed ? (
+      {scriptError ? (
         <p className="mt-2 text-sm text-ethio-red" role="alert">
-          Secure verification could not load. Check your connection and try again.
+          {scriptError === "widget:110200"
+            ? "Turnstile does not allow localhost yet. Add localhost to this widget’s allowed hostnames in Cloudflare to test locally."
+            : scriptError.startsWith("widget:")
+              ? "Secure form verification failed. Refresh the page and try again."
+              : "Secure verification could not load. Check your connection and try again."}
         </p>
       ) : null}
     </div>
