@@ -69,8 +69,6 @@ The contact form sends enquiries through Resend using `RESEND_API_KEY` and `CONT
 The newsletter form stores subscribers in local development storage or encrypted Vercel Blob storage.
 Admins can view and download the list from `/admin` after unlocking the admin tools.
 Subscriber records are encrypted at rest using `NEWSLETTER_STORAGE_KEY` or `ADMIN_SECRET`; keep the chosen key unchanged so saved entries remain readable.
-Both forms verify Cloudflare Turnstile tokens on the server and use honeypot, timing, and rate-limit checks.
-
 Populate real booking and media emails in `src/data/artist.ts` when confirmed.
 
 ## SEO

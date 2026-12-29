@@ -1,6 +1,3 @@
-import { getFormSpamResponse } from "@/lib/form-protection";
-import { verifyTurnstileToken } from "@/lib/turnstile";
-
 const inbox = "info@alemayehuhirpo.com";
 
 type ContactSubmission = {
@@ -8,9 +5,6 @@ type ContactSubmission = {
   email?: unknown;
   inquiryType?: unknown;
   message?: unknown;
-  website?: unknown;
-  formStartedAt?: unknown;
-  turnstileToken?: unknown;
 };
 
 function safeText(value: unknown, maxLength: number) {
@@ -25,31 +19,15 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const spamResponse = getFormSpamResponse(request, payload, {
-    minimumFillTimeMs: 2_000,
-    limit: 6,
-    windowMs: 15 * 60 * 1_000,
-  });
-  if (spamResponse) return spamResponse;
-
   const name = safeText(payload.name, 120);
   const email = safeText(payload.email, 254);
   const inquiryType = safeText(payload.inquiryType, 100);
   const message = safeText(payload.message, 5000);
-  const allowedInquiryTypes = new Set(["booking", "media", "partnership", "collaboration", "fan"]);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !allowedInquiryTypes.has(inquiryType) || !message) {
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !inquiryType || !message) {
     return Response.json({ error: "Please provide valid contact details and a message." }, { status: 400 });
   }
   if ((message.match(/https?:\/\//gi) ?? []).length > 3) {
     return Response.json({ error: "Please remove the extra links from your message." }, { status: 400 });
-  }
-
-  const turnstile = await verifyTurnstileToken(payload.turnstileToken, request);
-  if (turnstile === "unconfigured") {
-    return Response.json({ error: "Secure form verification is not configured." }, { status: 503 });
-  }
-  if (turnstile !== "valid") {
-    return Response.json({ error: "Please complete the security check and try again." }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
