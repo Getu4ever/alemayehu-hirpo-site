@@ -615,12 +615,17 @@ const baseGalleryItems: GalleryItem[] = [
     id: "alex-archive-24",
     src: "/images/gallery/alex-archive/photo_24.jpg",
     alt: {
-      en: "Alemayehu Hirpo with fellow artists in an archival group photo",
-      am: "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በቆየ የቡድን ፎቶ",
+      en: "Evangadi: the artists, the programmer, and the producer together",
+      am: "ኢቫንጋዲ፦ አርቲስቶቹ፣ ፕሮግራመሩ እና ፕሮዲዩሰሩ አብረው",
     },
     category: "with-artists",
     width: 960,
     height: 1280,
+    title: { en: "Evangadi", am: "ኢቫንጋዲ" },
+    description: {
+      en: "The artists, the programmer, and the producer.",
+      am: "አርቲስቶቹ፣ ፕሮግራመሩ እና ፕሮዲዩሰሩ።",
+    },
   },
   {
     id: "new-14",
