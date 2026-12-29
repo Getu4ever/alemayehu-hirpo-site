@@ -619,7 +619,7 @@ const baseGalleryItems: GalleryItem[] = [
       am: "ኢቫንጋዲ፦ አርቲስቶቹ፣ ፕሮግራመሩ እና ፕሮዲዩሰሩ አብረው",
     },
     category: "with-artists",
-    width: 930,
+    width: 890,
     height: 1240,
     title: { en: "Evangadi", am: "ኢቫንጋዲ" },
     description: {
