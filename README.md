@@ -65,12 +65,13 @@ EN / አማ toggle in the header persists via `localStorage` (`ah-locale`) and u
 
 ## Contact & newsletter forms
 
-Forms validate on the client and show integration-ready success messaging. Before production:
+The contact form sends enquiries through Resend using `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`.
+The newsletter form stores subscribers in local development storage or encrypted Vercel Blob storage.
+Admins can view and download the list from `/admin` after unlocking the admin tools.
+Subscriber records are encrypted at rest using `NEWSLETTER_STORAGE_KEY` or `ADMIN_SECRET`; keep the chosen key unchanged so saved entries remain readable.
+Both forms verify Cloudflare Turnstile tokens on the server and use honeypot, timing, and rate-limit checks.
 
-1. Add an API route (e.g. `src/app/api/contact/route.ts`) or a form service (Resend, Formspree, etc.).
-2. Wire `ContactForm` and `NewsletterSection` submit handlers to that endpoint.
-3. Add spam protection (honeypot / Turnstile / similar).
-4. Populate real booking and media emails in `src/data/artist.ts` when confirmed.
+Populate real booking and media emails in `src/data/artist.ts` when confirmed.
 
 ## SEO
 

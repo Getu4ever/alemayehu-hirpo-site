@@ -1,9 +1,10 @@
 "use client";
 
-import { FormEvent, useState, type ReactNode } from "react";
+import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { TurnstileField } from "@/components/forms/TurnstileField";
 
 type FormState = {
   name: string;
@@ -24,10 +25,18 @@ const inputClass =
 
 export function ContactForm() {
   const { t } = useLanguage();
+  const formStartedAt = useRef<number | null>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
   const [form, setForm] = useState<FormState>(initial);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [sending, setSending] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -43,13 +52,19 @@ export function ContactForm() {
       return;
     }
 
+    const startedAt = formStartedAt.current ?? Date.now();
     setError(null);
     setSending(true);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          website: honeypot.current?.value ?? "",
+          formStartedAt: startedAt,
+          turnstileToken,
+        }),
       });
       if (!response.ok) {
         setError(t.contactSubmitError);
@@ -57,17 +72,37 @@ export function ContactForm() {
       }
       setSuccess(true);
       setForm(initial);
+      formStartedAt.current = Date.now();
     } catch {
       setError(t.contactSubmitError);
     } finally {
       setSending(false);
+      setTurnstileToken("");
+      setTurnstileReset((version) => version + 1);
     }
   }
 
   const inquiryOptions = Object.entries(t.inquiryTypes) as [string, string][];
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6" noValidate>
+    <form onSubmit={onSubmit} className="relative space-y-6" noValidate>
+      <label
+        htmlFor="contact-website"
+        className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
+        Leave this field empty
+      </label>
+      <input
+        id="contact-website"
+        name="website"
+        type="text"
+        ref={honeypot}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"
+      />
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label={t.name} required>
           <input
@@ -124,6 +159,8 @@ export function ContactForm() {
         />
       </Field>
 
+      <TurnstileField onToken={setTurnstileToken} resetVersion={turnstileReset} />
+
       {error ? (
         <p className="text-sm text-ethio-red" role="alert">
           {error}
@@ -137,7 +174,7 @@ export function ContactForm() {
         <p className="text-xs text-muted leading-relaxed">{t.contactDeliveryNote}</p>
       )}
 
-      <Button type="submit" disabled={sending}>
+      <Button type="submit" disabled={sending || !turnstileToken}>
         {sending ? t.newsletterSending : t.sendMessage}
       </Button>
     </form>

@@ -5,12 +5,18 @@ import { AdminGate } from "@/components/admin/AdminGate";
 import { FanGalleryPanel } from "@/components/admin/FanGalleryPanel";
 import { NewsPanel } from "@/components/admin/NewsPanel";
 import { GalleryPanel } from "@/components/admin/GalleryPanel";
+import { NewsletterPanel } from "@/components/admin/NewsletterPanel";
 
 const tools = [
   {
     href: "#news-desk",
     title: "Post news",
     body: "Write and publish announcements to the public News page.",
+  },
+  {
+    href: "#newsletter-subscribers",
+    title: "Newsletter subscribers",
+    body: "View and download the saved newsletter subscriber list.",
   },
   {
     href: "#fan-gallery",
@@ -85,6 +91,10 @@ export default function AdminPage() {
 
             <div id="news-desk">
               <NewsPanel secret={secret} />
+            </div>
+
+            <div id="newsletter-subscribers">
+              <NewsletterPanel secret={secret} />
             </div>
 
             <div id="fan-gallery">
