@@ -612,6 +612,17 @@ const baseGalleryItems: GalleryItem[] = [
     description: { en: "", am: "" },
   },
   {
+    id: "alex-archive-24",
+    src: "/images/gallery/alex-archive/photo_24.jpg",
+    alt: {
+      en: "Alemayehu Hirpo with fellow artists in an archival group photo",
+      am: "አለማየሁ ሂርጶ ከአብሮ አርቲስቶች ጋር በቆየ የቡድን ፎቶ",
+    },
+    category: "with-artists",
+    width: 960,
+    height: 1280,
+  },
+  {
     id: "new-14",
     src: "/images/gallery/photo_2026-12-27_11.39.26.jpeg",
     alt: { en: "Alemayehu Hirpo - Gallery Image", am: "አለማየሁ ሂርጶ - ጋለሪ ምስል" },
