@@ -158,6 +158,16 @@ export function Footer() {
           </ul>
           <p className="text-xs text-muted">
             © {year} {artist.name.en}. {t.copyright}
+            <span className="mx-2 text-ivory/25">·</span>
+            Website by{" "}
+            <a
+              href="https://www.karoldigital.co.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ivory/55 transition-colors hover:text-brass"
+            >
+              Karol Digital
+            </a>
           </p>
         </div>
       </Container>
