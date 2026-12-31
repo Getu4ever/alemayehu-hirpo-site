@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   },
   description: artist.shortBio.en,
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
   },
   openGraph: {
     title: `${artist.name.en} | ${artist.name.am}`,
