@@ -44,7 +44,7 @@ Happy New Year, and thank you for making this year’s music and live shows spec
 
 መልካም አዲስ ዓመት! የዘንድሮ ሙዚቃና የቀጥታ ትርኢቶችን ልዩ ስላደረጋችሁ እናመሰግናለን። እዚያ እንገናኝ!`,
     },
-    coverImage: "/images/live/alex_live_on_palmy.jpg",
+    coverImage: "/images/page-heroes/news.svg",
     mediaUrl: "https://www.facebook.com/reel/1609624407859312",
     publishedAt: "2026-12-31",
     category: "announcement",

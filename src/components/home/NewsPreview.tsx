@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { getAllNewsArticles } from "@/lib/news-store";
 import { Container } from "@/components/ui/Container";
 import { ArticleCard } from "@/components/news/ArticleCard";
+import { NewsMediaCard } from "@/components/news/NewsMediaCard";
 import { NewsPreviewClientChrome } from "./NewsPreviewClientChrome";
 
 async function NewsPreviewArticles() {
@@ -16,7 +17,11 @@ async function NewsPreviewArticles() {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {articles.map((article) => (
-        <ArticleCard key={article.id} article={article} />
+        article.mediaUrl ? (
+          <NewsMediaCard key={article.id} article={article} />
+        ) : (
+          <ArticleCard key={article.id} article={article} />
+        )
       ))}
     </div>
   );
