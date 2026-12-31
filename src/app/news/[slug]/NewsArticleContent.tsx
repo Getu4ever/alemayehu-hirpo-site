@@ -20,9 +20,36 @@ export function NewsArticleContent({ article }: { article: NewsArticle }) {
           {article.category}{article.publishedAt ? ` · ${article.publishedAt}` : ""}
         </p>
         <h1 className="mb-8 font-display text-4xl text-ivory md:text-5xl">{title}</h1>
-        <div className="relative mb-10 aspect-[16/9] overflow-hidden border border-border">
-          <Image src={article.coverImage} alt={title} fill sizes="800px" className="object-cover" priority />
-        </div>
+        {!article.mediaUrl ? (
+          <div className="relative mb-10 aspect-[16/9] overflow-hidden border border-border">
+            <Image src={article.coverImage} alt={title} fill sizes="800px" className="object-cover" priority />
+          </div>
+        ) : null}
+        {article.mediaUrl ? (
+          <div className="mb-10">
+            <div className="mx-auto h-[591px] w-full max-w-[380px] overflow-hidden border border-border bg-surface">
+              <iframe
+                src={`https://www.facebook.com/plugins/video.php?height=476&href=${encodeURIComponent(`${article.mediaUrl}/`)}&show_text=true&width=380&t=0`}
+                title={locale === "am" ? "የአዲስ ዓመት ዋዜማ ዝግጅት ሪል" : "New Year’s Eve event reel"}
+                className="h-full w-full"
+                scrolling="no"
+                frameBorder="0"
+                style={{ border: "none", overflow: "hidden" }}
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+            <a
+              href={article.mediaUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-block text-sm text-gold underline underline-offset-4 hover:text-gold-soft"
+            >
+              {locale === "am" ? "ፖስተሩን በFacebook ይመልከቱ ↗" : "View the event poster on Facebook ↗"}
+            </a>
+          </div>
+        ) : null}
         <div className={`prose-invert space-y-4 whitespace-pre-line leading-relaxed text-cream/85 ${locale === "am" ? "amharic" : ""}`}>
           {bilingual(article.body)}
         </div>

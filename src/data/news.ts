@@ -12,6 +12,7 @@ export type NewsArticle = {
   excerpt: { en: string; am: string };
   body: { en: string; am: string };
   coverImage: string;
+  mediaUrl?: string;
   publishedAt: string | null;
   category: NewsCategory;
   featured?: boolean;
@@ -20,6 +21,36 @@ export type NewsArticle = {
 
 /** Built-in seed posts (always available even before Blob posts exist). */
 export const seedNewsArticles: NewsArticle[] = [
+  {
+    id: "new-years-eve-gig-2026",
+    slug: "alemayehu-hirpo-new-years-eve-gig-2026",
+    title: {
+      en: "Ring in the New Year with Alemayehu Hirpo",
+      am: "ከአለማየሁ ሂርጶ ጋር አዲሱን ዓመት ይቀበሉ",
+    },
+    excerpt: {
+      en: "Make New Year’s Eve a night for live music. Alemayehu Hirpo is taking the stage for a year-end gig—watch the event reel for the poster and details.",
+      am: "የአዲስ ዓመት ዋዜማን በቀጥታ ሙዚቃ ያክብሩ። አለማየሁ ሂርጶ በዓመቱ መጨረሻ ትርኢት መድረክ ላይ ይቀርባል፤ ፖስተሩንና ዝርዝሩን በዝግጅቱ ሪል ይመልከቱ።",
+    },
+    body: {
+      en: `A year is best sent off together—with live music, familiar songs, and the feeling that something new is just around the corner. Alemayehu Hirpo is bringing that spirit to a New Year’s Eve gig as we say goodbye to 2026 and welcome 2027.
+
+Whether you’re coming with friends or making a night of it with family, come ready to celebrate, sing along, and step into the new year on a high note. The event poster and current details are in the reel below; check the post for the latest information before you head out.
+
+Happy New Year, and thank you for making this year’s music and live shows special. See you there!`,
+      am: `ዓመትን በቀጥታ ሙዚቃ፣ በሚታወቁ ዜማዎችና አዲስ ጅማሬ በሚያመጣው ተስፋ አብሮ መሸኘት ያስደስታል። አለማየሁ ሂርጶ 2026ን ሸኝተን 2027ን ስንቀበል በአዲስ ዓመት ዋዜማ ትርኢት ይቀርባል።
+
+ከጓደኞችዎ ጋር ይምጡ ወይም ምሽቱን ከቤተሰብዎ ጋር ያሳልፉ፤ ለማክበር፣ አብሮ ለመዘመርና አዲሱን ዓመት በደስታ ለመጀመር ይዘጋጁ። የዝግጅቱ ፖስተርና የተገኙ ዝርዝሮች ከታች ባለው ሪል ላይ አሉ፤ ከመውጣትዎ በፊት የቅርብ ጊዜ መረጃውን ይመልከቱ።
+
+መልካም አዲስ ዓመት! የዘንድሮ ሙዚቃና የቀጥታ ትርኢቶችን ልዩ ስላደረጋችሁ እናመሰግናለን። እዚያ እንገናኝ!`,
+    },
+    coverImage: "/images/live/alex_live_on_palmy.jpg",
+    mediaUrl: "https://www.facebook.com/reel/1609624407859312",
+    publishedAt: "2026-12-31",
+    category: "announcement",
+    featured: true,
+    verified: true,
+  },
   {
     id: "weekly-club-shows-tour-preparation-2026",
     slug: "alex-live-club-shows-new-album-london-canada-tour",
