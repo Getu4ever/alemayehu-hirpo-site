@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Generate Printify-ready transparent wordmark PNGs from shop merch branding.
+ * Generate Printful-ready transparent wordmark PNGs from shop merch branding.
  *
  * Isolates design/text only (no garment silhouettes or background fills).
- * Output: public/images/merch/printify/*.png (4000×4000)
+ * Output: public/images/merch/printful/*.png (4000×4000)
  *
  * Usage: npm run generate:merch-prints
  */
@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, "..");
 const script = path.join(__dirname, "generate-merch-prints.py");
 const venvPy = path.join(ROOT, ".venv-merch", "bin", "python3");
 
-console.log("Isolating merch print artwork → public/images/merch/printify/\n");
+console.log("Isolating merch print artwork → public/images/merch/printful/\n");
 
 const result = spawnSync(venvPy, [script], {
   cwd: ROOT,

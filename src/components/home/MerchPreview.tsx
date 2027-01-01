@@ -1,14 +1,20 @@
 import Link from "next/link";
-import { getShopProducts } from "@/lib/printify";
+import {
+  getPrintfulProducts,
+  type PrintfulShopProduct,
+} from "@/lib/printful";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { MerchCard } from "@/components/shop/MerchCard";
+import { PrintfulProductCard } from "@/components/shop/PrintfulProductCard";
 
 export async function MerchPreview() {
-  const products = (await getShopProducts())
-    .filter((product) => product.source === "printify")
-    .slice(0, 4);
+  let products: PrintfulShopProduct[] = [];
+  try {
+    products = (await getPrintfulProducts()).slice(0, 4);
+  } catch (error) {
+    console.error("[printful preview]", error);
+  }
 
   if (!products.length) return null;
 
@@ -18,9 +24,9 @@ export async function MerchPreview() {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <SectionHeading
             eyebrow="Shop"
-            title="Live Catalogue"
-            titleAm="ቀጥታ ካታሎግ"
-            description="Browse the catalogue, order online, and have your items delivered straight to you."
+            title="Printful Shop"
+            titleAm="ሱቅ"
+            description="Explore products from the Printful store."
             className="mb-0"
           />
           <Button href="/shop" variant="secondary" className="mb-10 md:mb-14 shrink-0">
@@ -30,7 +36,7 @@ export async function MerchPreview() {
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
-            <MerchCard key={product.id} product={product} />
+            <PrintfulProductCard key={product.id} product={product} />
           ))}
         </div>
 

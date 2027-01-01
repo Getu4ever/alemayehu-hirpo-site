@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Isolate merch print artwork (wordmarks only — no garment silhouettes or
-background fills) and export 4000×4000 transparent PNGs for Printify.
+background fills) and export 4000×4000 transparent PNGs for Printful.
 
 Source branding matches the shop mockups formerly in public/images/merch/*.svg
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "public" / "images" / "merch" / "printify"
+OUT = ROOT / "public" / "images" / "merch" / "printful"
 SIZE = 4000
 
 # Mockup palette
@@ -259,7 +259,7 @@ def main() -> None:
         ],
     )
 
-    print(f"\nPrintify-ready assets → {OUT}")
+    print(f"\nPrintful-ready assets → {OUT}")
 
 
 if __name__ == "__main__":

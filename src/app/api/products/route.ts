@@ -1,25 +1,23 @@
 import { NextResponse } from "next/server";
 import {
-  fetchPrintifyProducts,
-  isPrintifyConfigured,
-  getShopProducts,
-} from "@/lib/printify";
+  getPrintfulProducts,
+  isPrintfulConfigured,
+} from "@/lib/printful";
 
 export async function GET() {
   try {
-    if (!isPrintifyConfigured()) {
-      const products = await getShopProducts();
+    if (!isPrintfulConfigured()) {
       return NextResponse.json({
-        source: "static",
-        products,
+        source: "printful",
+        products: [],
         message:
-          "PRINTIFY_API_TOKEN / PRINTIFY_STORE_ID not set — returning static catalogue.",
+          "Set PRINTFUL_API_KEY to load the Printful catalogue. Public App client credentials require OAuth authorization first.",
       });
     }
 
-    const products = await fetchPrintifyProducts();
+    const products = await getPrintfulProducts();
     return NextResponse.json({
-      source: "printify",
+      source: "printful",
       products,
     });
   } catch (error) {

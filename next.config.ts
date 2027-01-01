@@ -29,12 +29,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "images.printify.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "images-api.printify.com",
+        hostname: "files.cdn.printful.com",
         pathname: "/**",
       },
       {

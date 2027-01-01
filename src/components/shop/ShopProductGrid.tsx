@@ -1,6 +1,9 @@
 import { Suspense } from "react";
-import { getShopProducts, isPrintifyConfigured } from "@/lib/printify";
-import { MerchCard } from "@/components/shop/MerchCard";
+import {
+  getPrintfulProducts,
+  type PrintfulShopProduct,
+} from "@/lib/printful";
+import { PrintfulProductCard } from "@/components/shop/PrintfulProductCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -20,12 +23,17 @@ function ShopGridSkeleton() {
 }
 
 async function ShopProducts() {
-  const products = await getShopProducts();
-  const printifyProducts = products.filter((p) => p.source === "printify");
+  let products: PrintfulShopProduct[] = [];
+  try {
+    products = await getPrintfulProducts();
+  } catch (error) {
+    console.error("[printful shop]", error);
+    products = [];
+  }
 
-  if (!printifyProducts.length) {
+  if (!products.length) {
     return (
-      <EmptyState message="The live catalogue is not available yet. Check back soon." />
+      <EmptyState message="The Printful shop catalogue is not available right now. Please check back soon." />
     );
   }
 
@@ -33,22 +41,21 @@ async function ShopProducts() {
     <div className="space-y-16">
       <div>
         <SectionHeading
-          eyebrow="Printify"
-          title="Live Catalogue"
-          titleAm="ቀጥታ ካታሎግ"
-          description="Browse the catalogue, place your order online, and have your items delivered straight to you."
+          eyebrow="Printful"
+          title="Shop Products"
+          titleAm="የሱቅ ምርቶች"
+          description="Browse products from the Printful store."
         />
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {printifyProducts.map((product) => (
-            <MerchCard key={product.id} product={product} />
+          {products.map((product) => (
+            <PrintfulProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
 
-      {isPrintifyConfigured() ? (
-        <p className="text-center text-sm text-muted max-w-lg mx-auto">
-          Checkout integration is next — for bulk or press inquiries, use the
-          contact page.
+      {!products.some((product) => product.productUrl) ? (
+        <p className="mx-auto max-w-lg text-center text-sm text-muted">
+          Product links appear here when a public storefront URL is configured.
         </p>
       ) : null}
     </div>
