@@ -29,6 +29,7 @@ export function NewsArticleContent({ article }: { article: NewsArticle }) {
           <div className="mb-10">
             <div className="mx-auto h-[591px] w-full max-w-[380px] overflow-hidden border border-border bg-surface">
               <iframe
+                suppressHydrationWarning
                 src={`https://www.facebook.com/plugins/video.php?height=476&href=${encodeURIComponent(`${article.mediaUrl}/`)}&show_text=true&width=380&t=0`}
                 title={locale === "am" ? "የአዲስ ዓመት ዋዜማ ዝግጅት ሪል" : "New Year’s Eve event reel"}
                 className="h-full w-full"

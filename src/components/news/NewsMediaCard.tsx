@@ -13,6 +13,7 @@ export function NewsMediaCard({ article }: { article: NewsArticle }) {
     <article className="border border-border bg-surface/30">
       <div className="mx-auto h-[591px] w-full max-w-[380px] overflow-hidden bg-forest/20">
         <iframe
+          suppressHydrationWarning
           src={`https://www.facebook.com/plugins/video.php?height=476&href=${encodeURIComponent(`${article.mediaUrl}/`)}&show_text=true&width=380&t=0`}
           title={bilingual(article.title)}
           className="h-full w-full"

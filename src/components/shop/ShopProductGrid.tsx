@@ -53,11 +53,6 @@ async function ShopProducts() {
         </div>
       </div>
 
-      {!products.some((product) => product.productUrl) ? (
-        <p className="mx-auto max-w-lg text-center text-sm text-muted">
-          Product links appear here when a public storefront URL is configured.
-        </p>
-      ) : null}
     </div>
   );
 }
