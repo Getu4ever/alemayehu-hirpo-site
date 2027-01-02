@@ -25,7 +25,8 @@ function ShopGridSkeleton() {
 async function ShopProducts() {
   let products: PrintfulShopProduct[] = [];
   try {
-    products = await getPrintfulProducts();
+    // Keep the live shop in sync with Printful product additions and deletions.
+    products = await getPrintfulProducts(false);
   } catch (error) {
     console.error("[printful shop]", error);
     products = [];

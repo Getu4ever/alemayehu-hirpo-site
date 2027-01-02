@@ -27,7 +27,7 @@ async function ShopProductContent({
   let product = null;
 
   try {
-    product = await getPrintfulProduct(id);
+    product = await getPrintfulProduct(id, false);
   } catch (error) {
     console.error("[printful product detail]", error);
   }

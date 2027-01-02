@@ -162,7 +162,7 @@ async function printfulMutation<T>(path: string, body: unknown): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-async function getProductSummaries() {
+async function getProductSummaries(useCache = true) {
   const products: ProductSummary[] = [];
   let offset = 0;
   let total = 0;
@@ -171,6 +171,7 @@ async function getProductSummaries() {
   do {
     const page = await printfulFetch<PrintfulResponse<ProductSummary[]>>(
       `/store/products?limit=${limit}&offset=${offset}`,
+      useCache,
     );
     products.push(...(page.result ?? []));
     total = page.paging?.total ?? products.length;
@@ -354,9 +355,9 @@ export async function createPrintfulOrderFromPaidCheckout(input: {
   return order.result;
 }
 
-export async function getPrintfulProducts(): Promise<PrintfulShopProduct[]> {
+export async function getPrintfulProducts(useCache = true): Promise<PrintfulShopProduct[]> {
   if (!isPrintfulConfigured()) return [];
-  const summaries = await getProductSummaries();
+  const summaries = await getProductSummaries(useCache);
   const products: PrintfulShopProduct[] = [];
 
   for (let index = 0; index < summaries.length; index += 5) {
@@ -365,6 +366,7 @@ export async function getPrintfulProducts(): Promise<PrintfulShopProduct[]> {
       batch.map((product) =>
         printfulFetch<PrintfulResponse<ProductDetails>>(
           `/store/products/${product.id}`,
+          useCache,
         ),
       ),
     );
